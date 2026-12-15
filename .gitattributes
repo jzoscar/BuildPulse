@@ -1,0 +1,10 @@
+# C/C++ sources keep LF on every platform: `buildpulse codecheck` rejects CRLF, and a Windows
+# checkout with core.autocrlf=true would otherwise convert them.
+*.c   text eol=lf
+*.cc  text eol=lf
+*.cpp text eol=lf
+*.cxx text eol=lf
+*.h   text eol=lf
+*.hh  text eol=lf
+*.hpp text eol=lf
+*.hxx text eol=lf
