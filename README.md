@@ -250,6 +250,55 @@ never re-triggers on `fix/ci-*` branches, and it can open PRs and issues but nev
 Two failures in one PR, two different root causes, each fixed at the right place: that distinction
 is what the skill is for. Both lessons were added to `failure-patterns.md`.
 
+## Explain a failure on the pull request (`buildpulse explain`)
+
+The lightest form of "fix, don't just file": when a build fails, a post-build step writes a short
+root-cause note on the pull request. It is autonomy level **L0** (suggest only); the `ci-triage`
+skill above is **L1** (opens a fix PR for a person to merge).
+
+```bash
+buildpulse explain                        # newest run, Markdown
+buildpulse explain path/to/build.log --json
+buildpulse explain latest --post bitbucket --run-url "$CI_LOG_URL"   # in an after-script
+```
+
+| Step | What it does |
+|---|---|
+| Extract | Drops every warning with its `In function ...` header and `  108 \| ...` snippet lines, then takes the first fatal line (`error:`, `fatal error:`, MSVC `error Cxxxx`, `undefined reference`, `collect2: error: ld returned`) and the 10 lines before it. A linker failure keeps its whole `ld` block; make/ninja summary lines are dropped |
+| Redact | Values of `*TOKEN*` / `*SECRET*` / `*PASSWORD*` / `*API_KEY*` variables and bearer tokens are masked before anything leaves the runner |
+| Recall | Ranks the team's `failure-patterns.md` rows against the excerpt and gives the best three to the model as hints, not facts |
+| Ask | Claude API (`--llm anthropic`, JSON-schema constrained output `{root_cause, suggested_fix, confidence}`) or the `claude` CLI where it is signed in; 60 s timeout |
+| Fallback | No credentials, timeout, API error, refusal or invalid JSON: answer from the best matching pattern, else the bare fatal line, with confidence 0. The comment is never empty |
+| Post | Bitbucket Cloud (`BITBUCKET_ACCESS_TOKEN`, on PR pipelines) or GitHub (`GH_TOKEN`, `PR_NUMBER`), 15 s timeout. Posting problems are printed, never fail the step |
+
+The prompt forbids weakening the build (`|| true`, removing tests or warning flags) and inventing
+libraries or targets that are not in the log; "insufficient information" is a valid answer.
+
+## Bitbucket Pipelines
+
+`bitbucket-pipelines.yml` runs the same jobs as the GitHub workflows, in the Docker images from
+`docker/` (Bitbucket runs every step inside the step's image, so there is no `--docker` here):
+
+| Pipeline | Steps |
+|---|---|
+| any branch | self-tests → build linux-x64 ∥ cross-compile linux-arm64 (tests under QEMU) |
+| pull request | the above → device test on a LabForge rig (self-hosted lab runner) |
+| `main`, tags `v*` | the above → **publish** (deployment `production`, manual trigger) |
+| custom | `build-images` (push the CI images), `cache-benchmark` (cold vs warm) |
+
+How it avoids the usual pipeline defects:
+
+| Defect | How this file avoids it |
+|---|---|
+| `cmake --build build \|\| true`: broken code goes green | No `\|\| true` anywhere; `buildpulse` exits with the failing stage's code |
+| Build and tests in one `parallel` block: tests pass without a build | Tests run in the same step as the build (`ctest` stage); the device test is a later step that uses the build's artifacts |
+| Publishing in the `default` pipeline: feature branches upload releases | Publish runs only on `main` and `v*` tags, as a manual `production` deployment |
+| No `artifacts:` declared: the binary is not passed to later steps | Binaries, test binaries and `build-logs/` are artifacts |
+| `pip install` without a cache; a cache used but never defined (`cmake-cache` vs `cmake-deps`) | Every cache used is defined, with file-keyed caches for pip and Conan, and ccache per architecture |
+| Token echoed into the log | Secured variables only; the token goes into a header file, never `echo` or the command line |
+| `curl` without `--fail`: an HTTP 4xx/5xx upload "succeeds" | `curl --fail --show-error --retry 3`, plus a `.sha256` next to each artifact |
+| Failures end as "here is a log" | `after-script` runs `buildpulse triage` + `buildpulse explain --post bitbucket` on failure |
+
 ## Supply chain: SBOM, SCA and SAST (EU Cyber Resilience Act)
 
 `buildpulse scan` runs the supply-chain checks as recorded stages, like a build: every stage's
@@ -453,4 +502,5 @@ hardware-rig plans on Bamboo agents until the rig runners are ported.
 | 5 | Supply chain: SBOM (Syft), SCA (Trivy), SAST (Semgrep + CodeQL), weekly re-scan | ✅ |
 | 6 | Windows runner with MSVC (+ sccache, buildpulse tested on Windows) | ✅ |
 | 7 | Device test rigs: `buildpulse device-test` on a LabForge rig pool | ✅ on simulated devices; real hardware in Next steps |
-| 8 | Bamboo ↔ Bitbucket Pipelines ↔ GitHub Actions mapping and migration | 📝 designed, see Next steps |
+| 8 | Bamboo ↔ Bitbucket Pipelines ↔ GitHub Actions mapping and migration | ✅ `bitbucket-pipelines.yml`; Bamboo mapping in Next steps |
+| 9 | `buildpulse explain`: L0 root-cause comment on the PR, LLM with deterministic fallback | ✅ |

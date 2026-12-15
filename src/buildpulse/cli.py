@@ -3,11 +3,21 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
 from buildpulse import __version__, cache, config
-from buildpulse.commands import analyze_log, build, compare, device_test, run, scan, triage
+from buildpulse.commands import (
+    analyze_log,
+    build,
+    compare,
+    device_test,
+    explain,
+    run,
+    scan,
+    triage,
+)
 from buildpulse.runner import latest_run
 
 
@@ -113,6 +123,27 @@ def make_parser() -> argparse.ArgumentParser:
     p_log.add_argument("--log-dir", type=Path, help="where run logs are (default: .buildpulse/runs)")
     p_log.add_argument("--json", action="store_true", help="print machine-readable JSON")
     p_log.set_defaults(func=_run_analyze_log)
+
+    p_exp = sub.add_parser(
+        "explain",
+        help="explain a failed build (first fatal error -> root cause + fix), optionally as a PR comment",
+    )
+    p_exp.add_argument("log", nargs="?", default="latest",
+                       help="a run id, run directory, 'latest' (default) or any log file")
+    p_exp.add_argument("--log-dir", type=Path, help="where run logs are (default: .buildpulse/runs)")
+    p_exp.add_argument("--before", type=int, default=explain.DEFAULT_BEFORE,
+                       help="context lines kept before the fatal error (default: 10)")
+    p_exp.add_argument("--llm", choices=["auto", "anthropic", "claude-cli", "none"], default="auto",
+                       help="auto: Claude API if credentials are set, else the claude CLI, else none")
+    p_exp.add_argument("--model", default=explain.DEFAULT_MODEL, help="model for --llm anthropic")
+    p_exp.add_argument("--timeout", type=float, default=60.0, help="LLM timeout in seconds")
+    p_exp.add_argument("--patterns", type=Path,
+                       help="known failure patterns (default: the ci-triage skill's failure-patterns.md)")
+    p_exp.add_argument("--post", choices=["none", "bitbucket", "github"], default="none",
+                       help="post the explanation as a comment on the current pull request")
+    p_exp.add_argument("--run-url", help="link to the full CI log, shown in the comment")
+    p_exp.add_argument("--json", action="store_true", help="print JSON instead of Markdown")
+    p_exp.set_defaults(func=_run_explain)
 
     return parser
 
@@ -271,6 +302,31 @@ def _run_analyze_log(args: argparse.Namespace) -> int:
     issues = analyze_log.parse(logfile.read_text(errors="replace"))
     print(analyze_log.render(issues, as_json=args.json))
     return 1 if any(i.severity == "error" for i in issues) else 0
+
+
+def _run_explain(args: argparse.Namespace) -> int:
+    cfg = config.load(Path.cwd())
+    log_dir = (args.log_dir or cfg.log_dir).resolve()
+    logfile = _resolve_log(args.log, log_dir)
+    if logfile is None:
+        print(f"buildpulse: no log '{args.log}' (looked in {log_dir})", file=sys.stderr)
+        return 2
+    environment: dict = {}
+    report = logfile.parent / "report.json"
+    if report.is_file():
+        meta = json.loads(report.read_text()).get("meta", {})
+        environment = {k: meta.get(k) for k in ("preset", "build_type", "docker_image")}
+    patterns = args.patterns or cfg.root / explain.DEFAULT_PATTERNS
+    result = explain.explain(logfile.read_text(errors="replace"), patterns, backend=args.llm,
+                             model=args.model, timeout=args.timeout, before=args.before,
+                             environment=environment)
+    body = result.to_markdown(args.run_url)
+    print(result.to_json() if args.json else body)
+    if args.post != "none":
+        print(f"comment: {explain.post_comment(args.post, body)}", file=sys.stderr)
+    if report.is_file():
+        (logfile.parent / "explain.json").write_text(result.to_json())
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:

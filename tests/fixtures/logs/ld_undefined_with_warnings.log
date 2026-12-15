@@ -1,0 +1,29 @@
+[1/24] Building CXX object CMakeFiles/MetrologyCore.dir/src/MathUtils.cpp.o
+[2/24] Building CXX object CMakeFiles/MetrologyCore.dir/src/PointCloudProcessing.cpp.o
+/workspace/src/PointCloudProcessing.cpp: In function ‘void PointCloud::filterNoise(const std::vector<Point3D>&, int)’:
+/workspace/src/PointCloudProcessing.cpp:108:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<Point3D>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  108 |     for (int i = 0; i < cloud_data.size(); ++i) {
+      |                     ~~^~~~~~~~~~~~~~~~~~~
+[3/24] Building CXX object CMakeFiles/MetrologyCore.dir/src/CameraInterface.cpp.o
+[4/24] Building CXX object CMakeFiles/MetrologyCore.dir/src/SensorCalibration.cpp.o
+/workspace/src/SensorCalibration.cpp: In member function ‘bool SensorCalibration::calibrate(int)’:
+/workspace/src/SensorCalibration.cpp:42:14: warning: unused variable ‘temp_offset’ [-Wunused-variable]
+   42 |        float temp_offset = calculateBaseline();
+      |              ^~~~~~~~~~~
+[5/24] Building CXX object CMakeFiles/MetrologyCore.dir/src/DataExporter.cpp.o
+[6/24] Building CXX object CMakeFiles/MetrologyApp.dir/src/main.cpp.o
+[7/24] Building CXX object CMakeFiles/MetrologyApp.dir/src/MetrologyScanner.cpp.o
+[8/24] Linking CXX static library lib/libMetrologyCore.a
+[9/24] Linking CXX executable bin/MetrologyScannerApp
+/usr/lib/gcc/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/bin/ld: CMakeFiles/MetrologyApp.dir/src/MetrologyScanner.cpp.o: in function `MetrologyScanner::initializeHardware()':
+/workspace/src/MetrologyScanner.cpp:(.text+0x142): undefined reference to `HardwareInterface::connect(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)'
+/usr/lib/gcc/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/bin/ld: CMakeFiles/MetrologyApp.dir/src/MetrologyScanner.cpp.o: in function `MetrologyScanner::~MetrologyScanner()':
+/workspace/src/MetrologyScanner.cpp:(.text+0x205): undefined reference to `vtable for MetrologySensor'
+/usr/lib/gcc/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/bin/ld: CMakeFiles/MetrologyApp.dir/src/MetrologyScanner.cpp.o: in function `MetrologyScanner::captureFrame()':
+/workspace/src/MetrologyScanner.cpp:(.text+0x31a): undefined reference to `HardwareInterface::triggerPulse(int)'
+collect2: error: ld returned 1 exit status
+gmake[2]: *** [CMakeFiles/MetrologyApp.dir/build.make:132: bin/MetrologyScannerApp] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:145: CMakeFiles/MetrologyApp.dir/all] Error 2
+gmake: *** [Makefile:94: all] Error 2
+Build step 'Execute shell' marked build as failure
+Finished: FAILURE
