@@ -1,4 +1,4 @@
-#include "pulse/checksum.hpp"
+#include "pulse/core/checksum.hpp"
 
 #include <array>
 #include <cstddef>
@@ -7,7 +7,7 @@
 #include <xmmintrin.h>  // _mm_prefetch
 #endif
 
-namespace pulse {
+namespace pulse::core {
 namespace {
 
 constexpr std::array<std::uint32_t, 256> make_table() {
@@ -52,4 +52,4 @@ std::uint32_t crc32(std::string_view data) {
     return crc ^ 0xFFFFFFFFU;
 }
 
-}  // namespace pulse
+}  // namespace pulse::core

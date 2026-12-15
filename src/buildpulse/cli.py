@@ -28,6 +28,8 @@ def make_parser() -> argparse.ArgumentParser:
     p_build.add_argument("--log-dir", type=Path, help="where run logs go (default: .buildpulse/runs)")
     p_build.add_argument("--no-test", action="store_true", help="skip the ctest stage")
     p_build.add_argument("--clean", action="store_true", help="reconfigure fresh and rebuild all")
+    p_build.add_argument("-D", dest="defines", action="append", default=[], metavar="VAR=VALUE",
+                         help="extra CMake cache variable for the configure stage (repeatable)")
     p_build.add_argument("--docker", metavar="IMAGE",
                          help="run every stage inside this Docker image (e.g. buildpulse/cross-arm64)")
     caching = p_build.add_argument_group(
@@ -145,6 +147,7 @@ def _run_build(args: argparse.Namespace) -> int:
         clean=args.clean or args.no_cache,
         deps=args.deps,
         caches=caches,
+        defines=list(args.defines),
     )
     try:
         report = build.run(opts, (args.log_dir or cfg.log_dir).resolve(), docker_image=args.docker)

@@ -42,6 +42,12 @@ def test_plain_plan_uses_explicit_source_and_build_dirs():
     assert stages["test"][:3] == ["ctest", "--test-dir", build_dir]
 
 
+def test_defines_are_passed_to_configure():
+    opts = build.BuildOptions(PROJ, preset="host-debug", defines=["BUILD_LIST=core,imgproc"])
+    stages = dict(build.plan(opts))
+    assert stages["configure"] == ["cmake", "--preset", "host-debug", "-DBUILD_LIST=core,imgproc"]
+
+
 def test_clean_reconfigures_fresh_and_rebuilds():
     stages = dict(build.plan(build.BuildOptions(PROJ, preset="host-debug", clean=True)))
     assert stages["configure"][-1] == "--fresh"

@@ -38,6 +38,18 @@
       }
     },
     {
+      "name": "linux-arm64-local",
+      "displayName": "Linux aarch64 (cross with the distro's g++-aarch64-linux-gnu, no Docker), Release",
+      "inherits": "base",
+      "toolchainFile": "${sourceDir}/../toolchains/aarch64-linux-gnu.cmake",
+      "environment": {
+        "SYSROOT": ""
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
       "name": "windows-msvc",
       "displayName": "Windows x64, MSVC (cl), Release - run from a VS developer environment",
       "inherits": "base",
@@ -67,6 +79,10 @@
       "configurePreset": "linux-arm64"
     },
     {
+      "name": "linux-arm64-local",
+      "configurePreset": "linux-arm64-local"
+    },
+    {
       "name": "windows-msvc",
       "configurePreset": "windows-msvc"
     }
@@ -89,6 +105,13 @@
     {
       "name": "linux-arm64",
       "configurePreset": "linux-arm64",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "linux-arm64-local",
+      "configurePreset": "linux-arm64-local",
       "output": {
         "outputOnFailure": true
       }

@@ -12,7 +12,7 @@ is set as the compiler launcher and its hit rate is recorded.
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from buildpulse import cache, container
@@ -33,6 +33,7 @@ class BuildOptions:
     deps: str = "auto"  # auto | conan | none
     caches: cache.CacheSettings | None = None
     in_docker: bool = False
+    defines: list[str] = field(default_factory=list)  # extra -D cache variables for configure
 
     @property
     def label(self) -> str:
@@ -129,6 +130,7 @@ def plan(opts: BuildOptions) -> list[tuple[str, list[str]]]:
         launcher = tool or ""
         configure += [f"-DCMAKE_C_COMPILER_LAUNCHER={launcher}",
                       f"-DCMAKE_CXX_COMPILER_LAUNCHER={launcher}"]
+    configure += [f"-D{d}" for d in opts.defines]
     if opts.clean:
         configure.append("--fresh")
         build.append("--clean-first")
@@ -188,4 +190,5 @@ def run(
         cache=opts.caches.describe() if opts.caches else None,
         compiler_cache_stats=cache_stats,
         clean=opts.clean,
+        defines=opts.defines,
     )

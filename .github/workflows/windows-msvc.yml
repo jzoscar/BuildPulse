@@ -60,4 +60,4 @@ jobs:
             build-logs/
             !build-logs/latest
             native/build/windows-msvc/pulse.exe
-            native/build/windows-msvc/pulse_tests.exe
+            native/build/windows-msvc/pulse_*_tests.exe
