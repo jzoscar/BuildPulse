@@ -99,6 +99,17 @@ On an Apple Silicon Mac, Docker can come from [Colima](https://github.com/abioso
 `brew install colima docker && colima start --vm-type vz --vz-rosetta`. The image is linux/amd64
 and runs under Rosetta. Colima only shares your home directory, so projects must live under `~`.
 
+### 32-bit Arm (armv7-a hard-float)
+
+`toolchains/arm-linux-gnueabihf.cmake` targets Cortex-A9 class parts (`-march=armv7-a -mfpu=neon
+-mfloat-abi=hard`). It needs no separate sysroot: the distro cross compiler's own target
+libraries are enough, and QEMU runs the tests.
+
+```bash
+sudo apt-get install g++-arm-linux-gnueabihf qemu-user          # or use docker/cross-armhf.Dockerfile
+buildpulse build --preset linux-arm7 --deps none                  # googletest via FetchContent
+```
+
 ## Build with MSVC on Windows
 
 The same project, the same tool, a different compiler: `windows-msvc` builds with MSVC (`cl.exe`)
@@ -276,28 +287,76 @@ libraries or targets that are not in the log; "insufficient information" is a va
 
 ## Bitbucket Pipelines
 
-`bitbucket-pipelines.yml` runs the same jobs as the GitHub workflows, in the Docker images from
-`docker/` (Bitbucket runs every step inside the step's image, so there is no `--docker` here):
+`bitbucket-pipelines.yml` is laid out like a typical embedded C++ product pipeline: Dockerized
+GCC cross-compilers, CMake, gtest unit tests, pytest system tests with JUnit XML,
+hardware-in-the-loop on lab devices, and an internal artifact repository. Every step runs inside
+an image from `docker/` (so there is no `--docker` here).
 
-| Pipeline | Steps |
+| Stage | What runs | Where |
+|---|---|---|
+| 0 code check | `buildpulse codecheck` (format rules) ∥ buildpulse self-tests | `ci-x64` |
+| 1 build + unit tests | linux-x64 ∥ linux-arm64 ∥ linux-arm7 (armv7-a hard-float); gtest via ctest, the arm builds under QEMU | `ci-x64`, `cross-arm64`, `cross-armhf` |
+| 2 system tests | `systest/` (pytest) on the emulator target: the x64 binary, and the arm64 binary under QEMU | same images, binaries from stage 1 |
+| 3 HIL | the same `systest/` suite against a device leased from LabForge | self-hosted lab runner |
+| 4 publish | x64, arm64 and arm7 tarballs + `.sha256` to the artifact repository | `main` and `v*` only, manual |
+
+| Pipeline | Stages |
 |---|---|
-| any branch | self-tests → build linux-x64 ∥ cross-compile linux-arm64 (tests under QEMU) |
-| pull request | the above → device test on a LabForge rig (self-hosted lab runner) |
-| `main`, tags `v*` | the above → **publish** (deployment `production`, manual trigger) |
-| custom | `build-images` (push the CI images), `cache-benchmark` (cold vs warm) |
+| any branch | 0 → 1 → 2 (x64) |
+| pull request | 0 → 1 → 2 → 3 |
+| `main`, tags `v*` | 0 → 1 → 2 → 3 → 4 |
+| custom | `nightly-debug-matrix` (the Debug half of {x64, arm64, arm7, win64} × {Debug, Release}), `build-images`, `cache-benchmark` |
+
+Every test layer writes JUnit XML under a `test-results/` directory (`ctest --output-junit`,
+`pytest --junitxml`, `buildpulse codecheck --junit`), which Bitbucket picks up on its own: the
+failing gtest case, system test or format rule shows on the pipeline page.
 
 How it avoids the usual pipeline defects:
 
 | Defect | How this file avoids it |
 |---|---|
 | `cmake --build build \|\| true`: broken code goes green | No `\|\| true` anywhere; `buildpulse` exits with the failing stage's code |
-| Build and tests in one `parallel` block: tests pass without a build | Tests run in the same step as the build (`ctest` stage); the device test is a later step that uses the build's artifacts |
+| Build and tests in one `parallel` block: tests pass without a build | Unit tests run in the same step as the build (`ctest` stage); system tests and the device test are later steps that test the build's own artifacts |
 | Publishing in the `default` pipeline: feature branches upload releases | Publish runs only on `main` and `v*` tags, as a manual `production` deployment |
 | No `artifacts:` declared: the binary is not passed to later steps | Binaries, test binaries and `build-logs/` are artifacts |
 | `pip install` without a cache; a cache used but never defined (`cmake-cache` vs `cmake-deps`) | Every cache used is defined, with file-keyed caches for pip and Conan, and ccache per architecture |
 | Token echoed into the log | Secured variables only; the token goes into a header file, never `echo` or the command line |
 | `curl` without `--fail`: an HTTP 4xx/5xx upload "succeeds" | `curl --fail --show-error --retry 3`, plus a `.sha256` next to each artifact |
 | Failures end as "here is a log" | `after-script` runs `buildpulse triage` + `buildpulse explain --post bitbucket` on failure |
+
+## Code check before the build (`buildpulse codecheck`)
+
+Line-level format rules that fail in seconds, before any compiler runs: tabs, trailing
+whitespace, CRLF, lines over 120 characters, `using namespace` in headers, `printf`/`puts` in
+library code, `TODO` without an owner, headers without `#pragma once`, no final newline.
+Build trees, `_deps` and third-party folders are skipped.
+
+```bash
+buildpulse codecheck native --junit test-results/codecheck.xml   # exit 1 on any finding
+buildpulse codecheck --list-rules
+```
+
+Semantic checks stay with the compiler (`-Werror`) and clang-tidy.
+
+## System tests on the emulator, then on a device (`systest/`)
+
+One pytest suite, two targets, chosen by `PULSE_TARGET`:
+
+| Target | What it talks to | Used in |
+|---|---|---|
+| `emulator` (default) | the `pulse` binary from the build step (`PULSE_BIN`) and the simulated sensor compiled into it; a cross-built binary runs under QEMU via `PULSE_RUNNER` | stage 2, any developer machine |
+| `device` | the device leased with `labforge rig checkout` (`LABFORGE_DEVICE_HTTP`) | stage 3, lab runner |
+
+```bash
+pip install -r systest/requirements.txt
+PULSE_BIN=native/build/host-release/pulse pytest systest
+PULSE_BIN=native/build/linux-arm7/pulse PULSE_RUNNER="qemu-arm -L /usr/arm-linux-gnueabihf" pytest systest
+PULSE_TARGET=device LABFORGE_DEVICE_HTTP=http://127.0.0.1:9111 pytest systest
+```
+
+The same assertions run on both targets, so a test that passes on the emulator and fails on a
+device points at the device or its firmware. A device test also checks that the device runs
+the binary this pipeline built (`artifact_sha256`), not whatever was flashed last.
 
 ## Supply chain: SBOM, SCA and SAST (EU Cyber Resilience Act)
 

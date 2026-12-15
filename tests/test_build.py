@@ -125,3 +125,8 @@ def test_deps_stage_pins_conan_generator_to_preset(tmp_path):
     ]}))
     deps = dict(build.plan(build.BuildOptions(tmp_path, preset="win")))["deps"]
     assert deps[-2:] == ["-c", "tools.cmake.cmaketoolchain:generator=Ninja"]
+
+
+def test_tests_write_a_junit_report():
+    stages = dict(build.plan(build.BuildOptions(PROJ, preset="host-debug")))
+    assert stages["test"][-2:] == ["--output-junit", build.JUNIT_REPORT]

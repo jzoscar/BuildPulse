@@ -14,8 +14,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e ".[dev]"
-      - run: ruff check src tests
+      - run: ruff check src tests systest
       - run: pytest -q
+      - name: Code check (format rules)
+        run: buildpulse codecheck native --junit test-results/codecheck.xml
 
   native-linux-x64:
     runs-on: ubuntu-latest
@@ -37,6 +39,11 @@ jobs:
           key: ccache-linux-x64-${{ github.run_id }}
           restore-keys: ccache-linux-x64-
       - run: buildpulse build --preset host-release --log-dir build-logs
+      - name: System tests (emulator target)
+        run: |
+          pip install -r systest/requirements.txt
+          PULSE_TARGET=emulator PULSE_BIN=native/build/host-release/pulse \
+            pytest systest --junitxml=test-results/systest-x64.xml
       - name: Triage on failure
         if: failure()
         shell: bash
@@ -52,3 +59,47 @@ jobs:
             build-logs/
             !build-logs/latest
             native/build/host-release/pulse
+
+  # 32-bit Arm (armv7-a hard-float) with the distro cross compiler; unit and system tests run
+  # under user-mode QEMU. googletest comes from FetchContent (Conan has no armhf host profile
+  # on a stock runner; the Bitbucket pipeline uses the cross-armhf image and Conan instead).
+  native-linux-arm7:
+    runs-on: ubuntu-latest
+    needs: python
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build ccache g++-arm-linux-gnueabihf qemu-user
+      - run: pip install -e . -r systest/requirements.txt
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/buildpulse/ccache
+          key: ccache-linux-arm7-${{ github.run_id }}
+          restore-keys: ccache-linux-arm7-
+      - run: buildpulse build --preset linux-arm7 --deps none --log-dir build-logs
+      - run: file native/build/linux-arm7/pulse | grep -q "ARM, EABI5"
+      - name: System tests (emulator target, under QEMU)
+        run: |
+          PULSE_TARGET=emulator PULSE_BIN=native/build/linux-arm7/pulse \
+          PULSE_RUNNER="qemu-arm -L /usr/arm-linux-gnueabihf" \
+            pytest systest --junitxml=test-results/systest-arm7.xml
+      - name: Triage on failure
+        if: failure()
+        shell: bash
+        run: |
+          mkdir -p build-logs
+          buildpulse triage latest --log-dir build-logs > build-logs/triage.md || true
+          cat build-logs/triage.md | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: linux-arm7-build
+          path: |
+            build-logs/
+            !build-logs/latest
+            native/build/linux-arm7/pulse
+            native/build/linux-arm7/test-results/

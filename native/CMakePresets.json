@@ -50,6 +50,18 @@
       }
     },
     {
+      "name": "linux-arm7",
+      "displayName": "Linux armv7-a hard-float (cross, GCC; distro target libraries, no sysroot), Release - native or inside buildpulse/cross-armhf",
+      "inherits": "base",
+      "toolchainFile": "${sourceDir}/../toolchains/arm-linux-gnueabihf.cmake",
+      "environment": {
+        "SYSROOT": ""
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
       "name": "windows-msvc",
       "displayName": "Windows x64, MSVC (cl), Release - run from a VS developer environment",
       "inherits": "base",
@@ -83,6 +95,10 @@
       "configurePreset": "linux-arm64-local"
     },
     {
+      "name": "linux-arm7",
+      "configurePreset": "linux-arm7"
+    },
+    {
       "name": "windows-msvc",
       "configurePreset": "windows-msvc"
     }
@@ -112,6 +128,13 @@
     {
       "name": "linux-arm64-local",
       "configurePreset": "linux-arm64-local",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "linux-arm7",
+      "configurePreset": "linux-arm7",
       "output": {
         "outputOnFailure": true
       }

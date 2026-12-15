@@ -56,6 +56,9 @@ class BuildOptions:
         return self.build_type
 
 
+JUNIT_REPORT = "test-results/ctest-junit.xml"
+
+
 def _preset_lookup(project_dir: Path, preset: str, get) -> str | None:
     """First non-empty `get(preset_dict)` along a configure preset's `inherits` chain."""
     try:
@@ -142,6 +145,10 @@ def plan(opts: BuildOptions) -> list[tuple[str, list[str]]]:
     if tool:
         stages.append(("cache-stats", [tool, "--show-stats"]))
     if opts.run_tests:
+        # JUnit XML next to the build tree (relative paths are taken from ctest's test dir):
+        # Bitbucket Pipelines and most CI servers pick up any `test-results/*.xml` and show
+        # which gtest case failed, without anyone reading the log.
+        test += ["--output-junit", JUNIT_REPORT]
         stages.append(("test", test))
     return stages
 

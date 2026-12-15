@@ -11,6 +11,7 @@ from buildpulse import __version__, cache, config
 from buildpulse.commands import (
     analyze_log,
     build,
+    codecheck,
     compare,
     device_test,
     explain,
@@ -144,6 +145,16 @@ def make_parser() -> argparse.ArgumentParser:
     p_exp.add_argument("--run-url", help="link to the full CI log, shown in the comment")
     p_exp.add_argument("--json", action="store_true", help="print JSON instead of Markdown")
     p_exp.set_defaults(func=_run_explain)
+
+    p_cc = sub.add_parser(
+        "codecheck",
+        help="line-level source format rules (tabs, CRLF, #pragma once, ...) before the build",
+    )
+    p_cc.add_argument("paths", nargs="*", type=Path,
+                      help="files or directories (default: the [project] dir in buildpulse.toml)")
+    p_cc.add_argument("--junit", type=Path, help="also write a JUnit XML report here")
+    p_cc.add_argument("--list-rules", action="store_true", help="print the rule names and exit")
+    p_cc.set_defaults(func=_run_codecheck)
 
     return parser
 
@@ -327,6 +338,24 @@ def _run_explain(args: argparse.Namespace) -> int:
     if report.is_file():
         (logfile.parent / "explain.json").write_text(result.to_json())
     return 0
+
+
+def _run_codecheck(args: argparse.Namespace) -> int:
+    if args.list_rules:
+        print("\n".join(codecheck.rule_names()))
+        return 0
+    root = Path.cwd()
+    paths = [p.resolve() for p in args.paths] or [config.load(root).project_dir]
+    files, findings = codecheck.check(paths)
+    for finding in findings:
+        print(finding.render(root))
+    if args.junit:
+        args.junit.parent.mkdir(parents=True, exist_ok=True)
+        args.junit.write_text(codecheck.to_junit(files, findings, root))
+    rules = len({f.rule for f in findings})
+    print(f"codecheck: {len(files)} file(s), {len(findings)} finding(s) in {rules} rule(s)",
+          file=sys.stderr)
+    return 1 if findings else 0
 
 
 def main(argv: list[str] | None = None) -> int:
