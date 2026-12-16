@@ -158,11 +158,11 @@ class ClaudeCodeAgent(Agent):
             return AgentResult(action="error", error=f"timed out after {self.timeout:.0f}s",
                                seconds=time.monotonic() - start)
         seconds = time.monotonic() - start
-        meta: dict = {}
         try:
             meta = json.loads(proc.stdout)
         except json.JSONDecodeError:
-            pass
+            # No JSON summary (crash, killed run): cost and turns stay 0, the verdict file decides.
+            meta = {}
         result = read_verdict(task.workspace)
         result.seconds = seconds
         result.cost_usd = float(meta.get("total_cost_usd") or 0.0)
