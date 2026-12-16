@@ -1,0 +1,5 @@
+id = "infra-conan-network"
+title = "Conan remote unreachable while resolving dependencies"
+category = "infra"
+presets = ["host-debug"]
+difficulty = "medium"

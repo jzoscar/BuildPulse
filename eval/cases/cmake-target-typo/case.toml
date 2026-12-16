@@ -1,0 +1,10 @@
+id = "cmake-target-typo"
+title = "the app links a target that does not exist (pulse_tool)"
+category = "cmake"
+presets = ["host-debug"]
+difficulty = "medium"
+
+[[break]]
+file = "native/CMakeLists.txt"
+find = '''target_link_libraries(pulse PRIVATE pulse_tools)'''
+replace = '''target_link_libraries(pulse PRIVATE pulse_tool)'''

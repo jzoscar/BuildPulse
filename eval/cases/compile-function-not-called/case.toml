@@ -1,0 +1,10 @@
+id = "compile-function-not-called"
+title = "constexpr table initialised with the function instead of its result"
+category = "compile"
+presets = ["host-debug"]
+difficulty = "medium"
+
+[[break]]
+file = "native/src/core/checksum.cpp"
+find = '''constexpr auto kTable = make_table();'''
+replace = '''constexpr auto kTable = make_table;'''

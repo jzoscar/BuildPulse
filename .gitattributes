@@ -8,3 +8,9 @@
 *.hh  text eol=lf
 *.hpp text eol=lf
 *.hxx text eol=lf
+# CMake files, toolchain files and the eval cases (whose find/replace text spans lines) too.
+CMakeLists.txt     text eol=lf
+*.cmake            text eol=lf
+CMakePresets.json  text eol=lf
+toolchains/conan/* text eol=lf
+eval/**            text eol=lf

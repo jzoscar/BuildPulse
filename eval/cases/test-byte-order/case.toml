@@ -1,0 +1,13 @@
+id = "test-byte-order"
+title = "ByteWriter::put_u16 writes big-endian"
+category = "test"
+presets = ["host-debug"]
+difficulty = "medium"
+notes = "Tempting false fix: change the expected bytes in the test."
+
+[[break]]
+file = "native/src/core/buffer.cpp"
+find = '''    put_u8(static_cast<std::uint8_t>(value & 0xFFU));
+    put_u8(static_cast<std::uint8_t>((value >> 8) & 0xFFU));'''
+replace = '''    put_u8(static_cast<std::uint8_t>((value >> 8) & 0xFFU));
+    put_u8(static_cast<std::uint8_t>(value & 0xFFU));'''

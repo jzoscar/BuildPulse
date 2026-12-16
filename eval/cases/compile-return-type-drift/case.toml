@@ -1,0 +1,10 @@
+id = "compile-return-type-drift"
+title = "header and definition of measure_step disagree on the return type"
+category = "compile"
+presets = ["host-debug"]
+difficulty = "medium"
+
+[[break]]
+file = "native/include/pulse/tools/measure.hpp"
+find = '''std::optional<StepResult> measure_step(const sdk::Profile& profile);'''
+replace = '''StepResult measure_step(const sdk::Profile& profile);'''

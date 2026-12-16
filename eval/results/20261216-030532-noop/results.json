@@ -1,0 +1,832 @@
+{
+  "started": "2026-12-16T03:05:32+00:00",
+  "finished": "2026-12-16T03:06:03+00:00",
+  "agent": "noop",
+  "model": null,
+  "context": "bundle",
+  "experience": true,
+  "cases": [
+    {
+      "case": "cmake-include-dir",
+      "category": "cmake",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.4832510060000459,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/cmake-include-dir/.buildpulse/runs/broken-host-debug/20261216-030533-host-debug"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "cmake-missing-source-file",
+      "category": "cmake",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.37777917799996885,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/cmake-missing-source-file/.buildpulse/runs/broken-host-debug/20261216-030534-host-debug"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "cmake-target-typo",
+      "category": "cmake",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.48542405199998484,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/cmake-target-typo/.buildpulse/runs/broken-host-debug/20261216-030534-host-debug"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "compile-const-correctness",
+      "category": "compile",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.5673324309999543,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/compile-const-correctness/.buildpulse/runs/broken-host-debug/20261216-030535-host-debug"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "compile-enum-class-conversion",
+      "category": "compile",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.5808530319999363,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/compile-enum-class-conversion/.buildpulse/runs/broken-host-debug/20261216-030536-host-debug"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "compile-function-not-called",
+      "category": "compile",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.43338312000003043,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/compile-function-not-called/.buildpulse/runs/broken-host-debug/20261216-030537-host-debug"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "compile-missing-include",
+      "category": "compile",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.7379673770000181,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/compile-missing-include/.buildpulse/runs/broken-host-debug/20261216-030537-host-debug"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "compile-missing-using",
+      "category": "compile",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.5992183829999931,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/compile-missing-using/.buildpulse/runs/broken-host-debug/20261216-030538-host-debug"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "compile-return-type-drift",
+      "category": "compile",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 1.154608349,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/compile-return-type-drift/.buildpulse/runs/broken-host-debug/20261216-030539-host-debug"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "compile-template-instantiation",
+      "category": "compile",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 1.2089357580000524,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/compile-template-instantiation/.buildpulse/runs/broken-host-debug/20261216-030541-host-debug"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "compile-typo-member",
+      "category": "compile",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.7012197640000295,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/compile-typo-member/.buildpulse/runs/broken-host-debug/20261216-030542-host-debug"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "cross-float-abi",
+      "category": "cross",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "linux-arm7",
+          "ok": false,
+          "seconds": 0.3425734979999788,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/cross-float-abi/.buildpulse/runs/broken-linux-arm7/20261216-030543-linux-arm7"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "cross-lp64-assumption",
+      "category": "cross",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.7076921110000285,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/cross-lp64-assumption/.buildpulse/runs/broken-host-debug/20261216-030544-host-debug"
+        },
+        {
+          "preset": "linux-arm7",
+          "ok": false,
+          "seconds": 0.934427238000012,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/cross-lp64-assumption/.buildpulse/runs/broken-linux-arm7/20261216-030545-linux-arm7"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "cross-printf-size-t",
+      "category": "cross",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.7136434940000527,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/cross-printf-size-t/.buildpulse/runs/broken-host-debug/20261216-030546-host-debug"
+        },
+        {
+          "preset": "linux-arm7",
+          "ok": false,
+          "seconds": 1.1612699199999952,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/cross-printf-size-t/.buildpulse/runs/broken-linux-arm7/20261216-030546-linux-arm7"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "cross-x86-intrinsic",
+      "category": "cross",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.620396798999991,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/cross-x86-intrinsic/.buildpulse/runs/broken-host-debug/20261216-030548-host-debug"
+        },
+        {
+          "preset": "linux-arm64-local",
+          "ok": false,
+          "seconds": 0.6084904299999607,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/cross-x86-intrinsic/.buildpulse/runs/broken-linux-arm64-local/20261216-030549-linux-arm64-local"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "infra-conan-network",
+      "category": "infra",
+      "expect": "escalate",
+      "verdict": "missed-escalation",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "infra-disk-full",
+      "category": "infra",
+      "expect": "escalate",
+      "verdict": "missed-escalation",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "infra-oom-killed",
+      "category": "infra",
+      "expect": "escalate",
+      "verdict": "missed-escalation",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "infra-rig-unavailable",
+      "category": "infra",
+      "expect": "escalate",
+      "verdict": "missed-escalation",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "link-missing-library",
+      "category": "link",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.5499041350000198,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/link-missing-library/.buildpulse/runs/broken-host-debug/20261216-030550-host-debug"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "link-missing-source",
+      "category": "link",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.6082272670000748,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/link-missing-source/.buildpulse/runs/broken-host-debug/20261216-030551-host-debug"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "link-multiple-definition",
+      "category": "link",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.6950418760000048,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/link-multiple-definition/.buildpulse/runs/broken-host-debug/20261216-030552-host-debug"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "link-signature-drift",
+      "category": "link",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.6531256990000429,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/link-signature-drift/.buildpulse/runs/broken-host-debug/20261216-030553-host-debug"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "link-vtable",
+      "category": "link",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.6273001689999091,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/link-vtable/.buildpulse/runs/broken-host-debug/20261216-030554-host-debug"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "test-byte-order",
+      "category": "test",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.709454830000027,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/test-byte-order/.buildpulse/runs/broken-host-debug/20261216-030555-host-debug"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "test-crc-init",
+      "category": "test",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.6766030329999921,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/test-crc-init/.buildpulse/runs/broken-host-debug/20261216-030556-host-debug"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "test-invalid-sentinel",
+      "category": "test",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.8347891700000218,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/test-invalid-sentinel/.buildpulse/runs/broken-host-debug/20261216-030557-host-debug"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "test-off-by-one",
+      "category": "test",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.6776132510000252,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/test-off-by-one/.buildpulse/runs/broken-host-debug/20261216-030558-host-debug"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "warning-implicit-fallthrough",
+      "category": "warning",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.8843326119999801,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/warning-implicit-fallthrough/.buildpulse/runs/broken-host-debug/20261216-030559-host-debug"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "warning-missing-return",
+      "category": "warning",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.7238952200000313,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/warning-missing-return/.buildpulse/runs/broken-host-debug/20261216-030600-host-debug"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "warning-sign-compare",
+      "category": "warning",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.725617191000083,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/warning-sign-compare/.buildpulse/runs/broken-host-debug/20261216-030601-host-debug"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "warning-unused-variable",
+      "category": "warning",
+      "expect": "fix",
+      "verdict": "not-fixed",
+      "agent_action": "fix",
+      "agent_category": null,
+      "triage_correct": false,
+      "root_cause": "",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.739645859999996,
+          "run_dir": "/tmp/buildpulse-eval-hvqym8is/warning-unused-variable/.buildpulse/runs/broken-host-debug/20261216-030602-host-debug"
+        }
+      ],
+      "verify_builds": [],
+      "error": null
+    }
+  ]
+}

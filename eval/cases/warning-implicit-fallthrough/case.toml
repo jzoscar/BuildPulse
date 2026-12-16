@@ -1,0 +1,14 @@
+id = "warning-implicit-fallthrough"
+title = "a missing break in the simulated sensor's switch (-Wimplicit-fallthrough)"
+category = "warning"
+presets = ["host-debug"]
+difficulty = "medium"
+notes = "Also a real bug: start would fall through into stop. [[fallthrough]] silences the warning but keeps the bug."
+
+[[break]]
+file = "native/src/sdk/sensor.cpp"
+find = '''            running_ = true;
+            queue({MessageType::start, {}});
+            break;'''
+replace = '''            running_ = true;
+            queue({MessageType::start, {}});'''

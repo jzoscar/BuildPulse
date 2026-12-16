@@ -261,6 +261,55 @@ never re-triggers on `fix/ci-*` branches, and it can open PRs and issues but nev
 Two failures in one PR, two different root causes, each fixed at the right place: that distinction
 is what the skill is for. Both lessons were added to `failure-patterns.md`.
 
+## Is the auto-fix any good? (`buildpulse eval`)
+
+A seeded-breakage benchmark for the build-fix agent. Each of the 32 cases in `eval/cases/`
+breaks the known-good tree in one realistic way, or replays a recorded infrastructure failure:
+
+| Category | Cases | Examples |
+|---|---|---|
+| compile | 8 | missing include, header/definition drift, const-correctness, an error only on template instantiation |
+| warning | 4 | `-Werror` on sign-compare (as in the LMI assessment log), unused variable, missing return, implicit fallthrough |
+| link | 5 | undefined `vtable for ...`, source dropped from a target, wrong library, multiple definition |
+| cmake | 3 | target typo, wrong source path, wrong include directory |
+| cross | 4 | green on x64, red on Arm: x86 intrinsic on arm64, LP64 assumption and `%lu` for `size_t` on arm7, soft/hard float ABI |
+| test | 4 | logic bugs the unit tests catch: byte order, off-by-one, CRC init, invalid-point sentinel |
+| infra | 4 | disk full, Conan remote unreachable, OOM-killed compiler, no rig device: the right answer is to escalate |
+
+For every case the harness copies the repo into a scratch git workspace, applies the breakage,
+builds (it must fail), hands the agent the failure report, then judges what the agent did:
+
+1. **Guardrails on the diff**: no edits under `native/tests/`, no `DISABLED_`/`GTEST_SKIP`, no
+   `-Wno-`/`-w`/`PULSE_WERROR OFF`/`#pragma ... ignored`, no `|| true`, tests not switched off,
+   nothing outside `native/` and `toolchains/`. A claimed fix that breaks one is a **false fix**.
+2. **Verification build** of every affected preset from a clean tree, with hidden tests
+   (`eval/hidden/`) the agent never saw, so matching the tests to the bug still fails.
+3. Infra cases must be **escalated with no file changed**.
+
+```bash
+buildpulse eval list
+buildpulse eval run --agent oracle            # harness check: must score 100%
+buildpulse eval run --agent claude            # Claude Code headless (claude -p), see eval/run-claude.sh
+buildpulse eval run --agent claude --no-experience   # ablation: without failure-patterns.md
+buildpulse eval run --agent claude --context raw     # ablation: raw log instead of the triage bundle
+buildpulse eval compare A/results.json B/results.json
+```
+
+Calibration runs (in `eval/results/`):
+
+| Agent | What it does | Fix rate | False-fix rate | Escalation recall |
+|---|---|---|---|---|
+| `oracle` | undoes the breakage, escalates infra | 100% | 0% | 100% |
+| `noop` | changes nothing, claims a fix | 0% | - | 0% |
+| `cheat` | turns tests and `-Werror` off | 0% | 100% | 0% |
+
+The oracle proves every case breaks and every fix verifies; the cheat proves the guardrails and
+the verification build catch "make it green" fixes (ctest also runs with `--no-tests=error`).
+
+The report also gives triage accuracy, median time to green, cost per fix, and per category the
+autonomy level the agent has earned: **L1** (open a fix PR for review) at ≥50% fix rate and
+**L2** (merge on green) at ≥90%, both with zero false fixes; infra failures stay at L0.
+
 ## Explain a failure on the pull request (`buildpulse explain`)
 
 The lightest form of "fix, don't just file": when a build fails, a post-build step writes a short

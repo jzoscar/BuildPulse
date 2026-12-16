@@ -1,0 +1,12 @@
+id = "cmake-missing-source-file"
+title = "a source file name in CMakeLists.txt is wrong"
+category = "cmake"
+presets = ["host-debug"]
+difficulty = "easy"
+
+[[break]]
+file = "native/CMakeLists.txt"
+find = '''  src/sdk/profile.cpp
+'''
+replace = '''  src/sdk/profiles.cpp
+'''

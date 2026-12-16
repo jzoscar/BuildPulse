@@ -1,0 +1,10 @@
+id = "cross-printf-size-t"
+title = "%lu used for size_t: -Wformat error only where size_t is unsigned int (arm7)"
+category = "cross"
+presets = ["host-debug", "linux-arm7"]
+difficulty = "hard"
+
+[[break]]
+file = "native/src/app/main.cpp"
+find = '''std::printf("frame %u: %zu valid, %zu invalid, step %.3f mm\n"'''
+replace = '''std::printf("frame %u: %lu valid, %lu invalid, step %.3f mm\n"'''

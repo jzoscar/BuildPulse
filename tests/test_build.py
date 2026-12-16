@@ -129,4 +129,4 @@ def test_deps_stage_pins_conan_generator_to_preset(tmp_path):
 
 def test_tests_write_a_junit_report():
     stages = dict(build.plan(build.BuildOptions(PROJ, preset="host-debug")))
-    assert stages["test"][-2:] == ["--output-junit", build.JUNIT_REPORT]
+    assert stages["test"][-3:] == ["--no-tests=error", "--output-junit", build.JUNIT_REPORT]

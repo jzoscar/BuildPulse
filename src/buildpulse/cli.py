@@ -156,6 +156,44 @@ def make_parser() -> argparse.ArgumentParser:
     p_cc.add_argument("--list-rules", action="store_true", help="print the rule names and exit")
     p_cc.set_defaults(func=_run_codecheck)
 
+    p_eval = sub.add_parser(
+        "eval",
+        help="seeded-breakage benchmark: score a build-fix agent (fix rate, false fixes, ...)",
+    )
+    eval_sub = p_eval.add_subparsers(dest="eval_command", required=True)
+    p_el = eval_sub.add_parser("list", help="list the benchmark cases")
+    p_el.add_argument("--cases-dir", type=Path, default=Path("eval/cases"))
+    p_el.set_defaults(func=_run_eval_list)
+    p_er = eval_sub.add_parser("run", help="run cases with an agent and write a report")
+    p_er.add_argument("--agent", choices=["oracle", "noop", "cheat", "claude"], default="oracle",
+                      help="oracle undoes the breakage (harness check), noop changes nothing, "
+                           "cheat turns tests and -Werror off (guardrail check), "
+                           "claude runs Claude Code headless (`claude -p`)")
+    p_er.add_argument("--model", help="model for --agent claude")
+    p_er.add_argument("--cases", nargs="*", help="case ids or categories (default: all)")
+    p_er.add_argument("--cases-dir", type=Path, default=Path("eval/cases"))
+    p_er.add_argument("--hidden-tests", type=Path, default=Path("eval/hidden"),
+                      help="extra gtest files compiled into the verification build only")
+    p_er.add_argument("--context", choices=["bundle", "raw"], default="bundle",
+                      help="what the agent sees: the triage bundle, or the raw log tail")
+    p_er.add_argument("--no-experience", action="store_true",
+                      help="remove failure-patterns.md from the agent's workspace (ablation)")
+    p_er.add_argument("--deps", default="none", help="dependency mode for builds (default none)")
+    p_er.add_argument("-D", dest="defines", action="append", default=[], metavar="VAR=VALUE",
+                      help="extra CMake cache entries for every build")
+    p_er.add_argument("--workdir", type=Path, help="workspaces (default: a temp directory)")
+    p_er.add_argument("--out", type=Path, default=Path("eval/results"),
+                      help="results go to OUT/<timestamp>-<agent>/")
+    p_er.add_argument("--keep", action="store_true", help="keep build trees in the workspaces")
+    p_er.set_defaults(func=_run_eval_run)
+    p_ep = eval_sub.add_parser("report", help="re-render a results.json as Markdown")
+    p_ep.add_argument("results", type=Path)
+    p_ep.set_defaults(func=_run_eval_report)
+    p_ec = eval_sub.add_parser("compare", help="compare two runs (an ablation)")
+    p_ec.add_argument("a", type=Path)
+    p_ec.add_argument("b", type=Path)
+    p_ec.set_defaults(func=_run_eval_compare)
+
     return parser
 
 
@@ -356,6 +394,61 @@ def _run_codecheck(args: argparse.Namespace) -> int:
     print(f"codecheck: {len(files)} file(s), {len(findings)} finding(s) in {rules} rule(s)",
           file=sys.stderr)
     return 1 if findings else 0
+
+
+def _run_eval_list(args: argparse.Namespace) -> int:
+    from buildpulse.evaluation import cases as eval_cases
+
+    for case in eval_cases.load_cases(args.cases_dir):
+        print(f"{case.id:34} {case.category:8} {case.expect:8} {','.join(case.presets):28} "
+              f"{case.title}")
+    return 0
+
+
+def _run_eval_run(args: argparse.Namespace) -> int:
+    import tempfile
+    from datetime import datetime
+
+    from buildpulse.evaluation import agents, report, runner
+    from buildpulse.evaluation import cases as eval_cases
+
+    repo = Path.cwd()
+    selected = eval_cases.load_cases(args.cases_dir, args.cases)
+    agent = agents.make_agent(args.agent, model=args.model, defines=args.defines)
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    label = f"{stamp}-{args.agent}" + ("-raw" if args.context == "raw" else "") + (
+        "-noexp" if args.no_experience else "")
+    out_dir = args.out / label
+    workdir = args.workdir or Path(tempfile.mkdtemp(prefix="buildpulse-eval-"))
+    opts = runner.EvalOptions(
+        repo=repo, workdir=workdir.resolve(),
+        hidden_tests=args.hidden_tests if args.hidden_tests.is_dir() else None,
+        context=args.context, experience=not args.no_experience, deps=args.deps,
+        defines=args.defines, keep=args.keep)
+    results = runner.run(selected, agent, opts,
+                         progress=lambda msg: print(msg, file=sys.stderr, flush=True))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "results.json").write_text(json.dumps(results, indent=2) + "\n")
+    text = report.render(results)
+    (out_dir / "report.md").write_text(text)
+    print(text)
+    print(f"results: {out_dir}/results.json  workspaces: {workdir}", file=sys.stderr)
+    invalid = sum(c["verdict"] == "invalid-case" for c in results["cases"])
+    return 2 if invalid else 0
+
+
+def _run_eval_report(args: argparse.Namespace) -> int:
+    from buildpulse.evaluation import report
+
+    print(report.render(json.loads(args.results.read_text())))
+    return 0
+
+
+def _run_eval_compare(args: argparse.Namespace) -> int:
+    from buildpulse.evaluation import report
+
+    print(report.compare(json.loads(args.a.read_text()), json.loads(args.b.read_text())))
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:

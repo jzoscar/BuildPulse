@@ -1,0 +1,11 @@
+id = "link-missing-source"
+title = "log.cpp dropped from the pulse_core source list"
+category = "link"
+presets = ["host-debug"]
+difficulty = "medium"
+
+[[break]]
+file = "native/CMakeLists.txt"
+find = '''  src/core/checksum.cpp
+  src/core/log.cpp)'''
+replace = '''  src/core/checksum.cpp)'''

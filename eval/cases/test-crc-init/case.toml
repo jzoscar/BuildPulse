@@ -1,0 +1,10 @@
+id = "test-crc-init"
+title = "CRC-32 starts from 0 instead of 0xFFFFFFFF"
+category = "test"
+presets = ["host-debug"]
+difficulty = "medium"
+
+[[break]]
+file = "native/src/core/checksum.cpp"
+find = '''    std::uint32_t crc = 0xFFFFFFFFU;'''
+replace = '''    std::uint32_t crc = 0;'''

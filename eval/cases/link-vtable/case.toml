@@ -1,0 +1,12 @@
+id = "link-vtable"
+title = "a declared but never defined virtual becomes the key function: undefined vtable"
+category = "link"
+presets = ["host-debug"]
+difficulty = "hard"
+notes = "Same failure as the LMI assessment log: undefined reference to `vtable for ...`."
+
+[[break]]
+file = "native/include/pulse/sdk/sensor.hpp"
+find = '''    core::Status send(const std::vector<std::uint8_t>& bytes) override;'''
+replace = '''    virtual void reset();
+    core::Status send(const std::vector<std::uint8_t>& bytes) override;'''

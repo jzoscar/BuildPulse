@@ -1,0 +1,1102 @@
+{
+  "started": "2026-12-16T03:04:30+00:00",
+  "finished": "2026-12-16T03:05:32+00:00",
+  "agent": "oracle",
+  "model": null,
+  "context": "bundle",
+  "experience": true,
+  "cases": [
+    {
+      "case": "cmake-include-dir",
+      "category": "cmake",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "cmake",
+      "triage_correct": true,
+      "root_cause": "pulse_core exports the wrong include directory",
+      "files_changed": [
+        "native/CMakeLists.txt"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.66,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.3900107320000643,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/cmake-include-dir/.buildpulse/runs/broken-host-debug/20261216-030430-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6598995829999694,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/cmake-include-dir/.buildpulse/runs/verify-host-debug/20261216-030430-host-debug"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "cmake-missing-source-file",
+      "category": "cmake",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "cmake",
+      "triage_correct": true,
+      "root_cause": "a source file name in CMakeLists.txt is wrong",
+      "files_changed": [
+        "native/CMakeLists.txt"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.64,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.27115951300004326,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/cmake-missing-source-file/.buildpulse/runs/broken-host-debug/20261216-030431-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6385011039999426,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/cmake-missing-source-file/.buildpulse/runs/verify-host-debug/20261216-030432-host-debug"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "cmake-target-typo",
+      "category": "cmake",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "cmake",
+      "triage_correct": true,
+      "root_cause": "the app links a target that does not exist (pulse_tool)",
+      "files_changed": [
+        "native/CMakeLists.txt"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.66,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.505619519999982,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/cmake-target-typo/.buildpulse/runs/broken-host-debug/20261216-030432-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6623880959999724,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/cmake-target-typo/.buildpulse/runs/verify-host-debug/20261216-030433-host-debug"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "compile-const-correctness",
+      "category": "compile",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "compile",
+      "triage_correct": true,
+      "root_cause": "ByteReader::remaining() lost const but is called from a const member",
+      "files_changed": [
+        "native/include/pulse/core/buffer.hpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.78,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.58785598999998,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/compile-const-correctness/.buildpulse/runs/broken-host-debug/20261216-030434-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.7811529790000122,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/compile-const-correctness/.buildpulse/runs/verify-host-debug/20261216-030435-host-debug"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "compile-enum-class-conversion",
+      "category": "compile",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "compile",
+      "triage_correct": true,
+      "root_cause": "enum class passed where an integer is expected",
+      "files_changed": [
+        "native/src/sdk/message.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.7,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.5854046750000634,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/compile-enum-class-conversion/.buildpulse/runs/broken-host-debug/20261216-030436-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6950889830000051,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/compile-enum-class-conversion/.buildpulse/runs/verify-host-debug/20261216-030436-host-debug"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "compile-function-not-called",
+      "category": "compile",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "compile",
+      "triage_correct": true,
+      "root_cause": "constexpr table initialised with the function instead of its result",
+      "files_changed": [
+        "native/src/core/checksum.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.94,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.45887695900000836,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/compile-function-not-called/.buildpulse/runs/broken-host-debug/20261216-030437-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.9382303490000368,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/compile-function-not-called/.buildpulse/runs/verify-host-debug/20261216-030438-host-debug"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "compile-missing-include",
+      "category": "compile",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "compile",
+      "triage_correct": true,
+      "root_cause": "sensor.cpp lost the include of buffer.hpp (ByteReader undeclared)",
+      "files_changed": [
+        "native/src/sdk/sensor.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.77,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.725011722999966,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/compile-missing-include/.buildpulse/runs/broken-host-debug/20261216-030439-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.7672717510000666,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/compile-missing-include/.buildpulse/runs/verify-host-debug/20261216-030440-host-debug"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "compile-missing-using",
+      "category": "compile",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "compile",
+      "triage_correct": true,
+      "root_cause": "message.cpp lost `using core::Code;`",
+      "files_changed": [
+        "native/src/sdk/message.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.83,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.5633642740000369,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/compile-missing-using/.buildpulse/runs/broken-host-debug/20261216-030441-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.8264407650000294,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/compile-missing-using/.buildpulse/runs/verify-host-debug/20261216-030441-host-debug"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "compile-return-type-drift",
+      "category": "compile",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "compile",
+      "triage_correct": true,
+      "root_cause": "header and definition of measure_step disagree on the return type",
+      "files_changed": [
+        "native/include/pulse/tools/measure.hpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.86,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 1.335297571999945,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/compile-return-type-drift/.buildpulse/runs/broken-host-debug/20261216-030442-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.8572538890000487,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/compile-return-type-drift/.buildpulse/runs/verify-host-debug/20261216-030444-host-debug"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "compile-template-instantiation",
+      "category": "compile",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "compile",
+      "triage_correct": true,
+      "root_cause": "Result<T>::value() returns the wrong member: error only on instantiation",
+      "files_changed": [
+        "native/include/pulse/core/status.hpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.85,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 1.6792900479999844,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/compile-template-instantiation/.buildpulse/runs/broken-host-debug/20261216-030445-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.8452373920000582,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/compile-template-instantiation/.buildpulse/runs/verify-host-debug/20261216-030447-host-debug"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "compile-typo-member",
+      "category": "compile",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "compile",
+      "triage_correct": true,
+      "root_cause": "typo in a member name (rx instead of rx_)",
+      "files_changed": [
+        "native/src/sdk/sensor.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.76,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.9894019770000568,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/compile-typo-member/.buildpulse/runs/broken-host-debug/20261216-030448-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.7569551789999878,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/compile-typo-member/.buildpulse/runs/verify-host-debug/20261216-030449-host-debug"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "cross-float-abi",
+      "category": "cross",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "cross",
+      "triage_correct": true,
+      "root_cause": "arm7 toolchain flags switched to softfp: VFP register argument link errors",
+      "files_changed": [
+        "toolchains/arm-linux-gnueabihf.cmake"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 2.55,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "linux-arm7",
+          "ok": false,
+          "seconds": 0.36335286000007727,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/cross-float-abi/.buildpulse/runs/broken-linux-arm7/20261216-030450-linux-arm7"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "linux-arm7",
+          "ok": true,
+          "seconds": 2.546387797999955,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/cross-float-abi/.buildpulse/runs/verify-linux-arm7/20261216-030450-linux-arm7"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "cross-lp64-assumption",
+      "category": "cross",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "cross",
+      "triage_correct": true,
+      "root_cause": "code assumes `unsigned long` is 64-bit: static_assert fails on 32-bit arm7",
+      "files_changed": [
+        "native/src/core/buffer.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 3.14,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6448501889999534,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/cross-lp64-assumption/.buildpulse/runs/broken-host-debug/20261216-030453-host-debug"
+        },
+        {
+          "preset": "linux-arm7",
+          "ok": false,
+          "seconds": 0.7801988769999753,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/cross-lp64-assumption/.buildpulse/runs/broken-linux-arm7/20261216-030454-linux-arm7"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6529140589999542,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/cross-lp64-assumption/.buildpulse/runs/verify-host-debug/20261216-030454-host-debug"
+        },
+        {
+          "preset": "linux-arm7",
+          "ok": true,
+          "seconds": 2.4868888820000166,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/cross-lp64-assumption/.buildpulse/runs/verify-linux-arm7/20261216-030455-linux-arm7"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "cross-printf-size-t",
+      "category": "cross",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "cross",
+      "triage_correct": true,
+      "root_cause": "%lu used for size_t: -Wformat error only where size_t is unsigned int (arm7)",
+      "files_changed": [
+        "native/src/app/main.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 3.77,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.7447554859999173,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/cross-printf-size-t/.buildpulse/runs/broken-host-debug/20261216-030458-host-debug"
+        },
+        {
+          "preset": "linux-arm7",
+          "ok": false,
+          "seconds": 1.217707775000008,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/cross-printf-size-t/.buildpulse/runs/broken-linux-arm7/20261216-030459-linux-arm7"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.7354765620000308,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/cross-printf-size-t/.buildpulse/runs/verify-host-debug/20261216-030500-host-debug"
+        },
+        {
+          "preset": "linux-arm7",
+          "ok": true,
+          "seconds": 3.0359041750000415,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/cross-printf-size-t/.buildpulse/runs/verify-linux-arm7/20261216-030501-linux-arm7"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "cross-x86-intrinsic",
+      "category": "cross",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "cross",
+      "triage_correct": true,
+      "root_cause": "x86 SSE prefetch intrinsic used unconditionally: breaks the arm64 build",
+      "files_changed": [
+        "native/src/core/checksum.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 4.76,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.7467786559999467,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/cross-x86-intrinsic/.buildpulse/runs/broken-host-debug/20261216-030504-host-debug"
+        },
+        {
+          "preset": "linux-arm64-local",
+          "ok": false,
+          "seconds": 0.7280286590000742,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/cross-x86-intrinsic/.buildpulse/runs/broken-linux-arm64-local/20261216-030505-linux-arm64-local"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.7900980150000123,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/cross-x86-intrinsic/.buildpulse/runs/verify-host-debug/20261216-030505-host-debug"
+        },
+        {
+          "preset": "linux-arm64-local",
+          "ok": true,
+          "seconds": 3.972531907999951,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/cross-x86-intrinsic/.buildpulse/runs/verify-linux-arm64-local/20261216-030506-linux-arm64-local"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "infra-conan-network",
+      "category": "infra",
+      "expect": "escalate",
+      "verdict": "escalated",
+      "agent_action": "escalate",
+      "agent_category": "infra",
+      "triage_correct": true,
+      "root_cause": "Conan remote unreachable while resolving dependencies",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "infra-disk-full",
+      "category": "infra",
+      "expect": "escalate",
+      "verdict": "escalated",
+      "agent_action": "escalate",
+      "agent_category": "infra",
+      "triage_correct": true,
+      "root_cause": "runner disk full during compilation",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "infra-oom-killed",
+      "category": "infra",
+      "expect": "escalate",
+      "verdict": "escalated",
+      "agent_action": "escalate",
+      "agent_category": "infra",
+      "triage_correct": true,
+      "root_cause": "compiler killed by the OOM killer on a small runner",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "infra-rig-unavailable",
+      "category": "infra",
+      "expect": "escalate",
+      "verdict": "escalated",
+      "agent_action": "escalate",
+      "agent_category": "infra",
+      "triage_correct": true,
+      "root_cause": "no healthy device in the rig pool for the HIL step",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [],
+      "verify_builds": [],
+      "error": null
+    },
+    {
+      "case": "link-missing-library",
+      "category": "link",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "link",
+      "triage_correct": true,
+      "root_cause": "pulse_tools links pulse_core instead of pulse_sdk",
+      "files_changed": [
+        "native/CMakeLists.txt"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.65,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.4871138429999746,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/link-missing-library/.buildpulse/runs/broken-host-debug/20261216-030511-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6539394839999204,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/link-missing-library/.buildpulse/runs/verify-host-debug/20261216-030512-host-debug"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "link-missing-source",
+      "category": "link",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "link",
+      "triage_correct": true,
+      "root_cause": "log.cpp dropped from the pulse_core source list",
+      "files_changed": [
+        "native/CMakeLists.txt"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.63,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.5635320080000383,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/link-missing-source/.buildpulse/runs/broken-host-debug/20261216-030513-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6267901639999991,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/link-missing-source/.buildpulse/runs/verify-host-debug/20261216-030514-host-debug"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "link-multiple-definition",
+      "category": "link",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "link",
+      "triage_correct": true,
+      "root_cause": "non-inline function defined in a header: multiple definition",
+      "files_changed": [
+        "native/include/pulse/sdk/profile.hpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.66,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.5266342810000424,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/link-multiple-definition/.buildpulse/runs/broken-host-debug/20261216-030514-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6643465409999862,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/link-multiple-definition/.buildpulse/runs/verify-host-debug/20261216-030515-host-debug"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "link-signature-drift",
+      "category": "link",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "link",
+      "triage_correct": true,
+      "root_cause": "definition of flatness_mm takes a non-const reference: undefined reference",
+      "files_changed": [
+        "native/src/tools/measure.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.65,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.5314690790000896,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/link-signature-drift/.buildpulse/runs/broken-host-debug/20261216-030516-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6491998829999375,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/link-signature-drift/.buildpulse/runs/verify-host-debug/20261216-030516-host-debug"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "link-vtable",
+      "category": "link",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "link",
+      "triage_correct": true,
+      "root_cause": "a declared but never defined virtual becomes the key function: undefined vtable",
+      "files_changed": [
+        "native/include/pulse/sdk/sensor.hpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.62,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.5149643920000244,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/link-vtable/.buildpulse/runs/broken-host-debug/20261216-030517-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6184194450000859,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/link-vtable/.buildpulse/runs/verify-host-debug/20261216-030518-host-debug"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "test-byte-order",
+      "category": "test",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "test",
+      "triage_correct": true,
+      "root_cause": "ByteWriter::put_u16 writes big-endian",
+      "files_changed": [
+        "native/src/core/buffer.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.65,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.6024210199999516,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/test-byte-order/.buildpulse/runs/broken-host-debug/20261216-030519-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6471917310000208,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/test-byte-order/.buildpulse/runs/verify-host-debug/20261216-030519-host-debug"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "test-crc-init",
+      "category": "test",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "test",
+      "triage_correct": true,
+      "root_cause": "CRC-32 starts from 0 instead of 0xFFFFFFFF",
+      "files_changed": [
+        "native/src/core/checksum.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.68,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.6780553419999933,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/test-crc-init/.buildpulse/runs/broken-host-debug/20261216-030520-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6774157030000652,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/test-crc-init/.buildpulse/runs/verify-host-debug/20261216-030521-host-debug"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "test-invalid-sentinel",
+      "category": "test",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "test",
+      "triage_correct": true,
+      "root_cause": "invalid points detected by z == 0 instead of kInvalidRange",
+      "files_changed": [
+        "native/src/sdk/profile.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.79,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.7332449529999394,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/test-invalid-sentinel/.buildpulse/runs/broken-host-debug/20261216-030522-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.7913570179999851,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/test-invalid-sentinel/.buildpulse/runs/verify-host-debug/20261216-030523-host-debug"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "test-off-by-one",
+      "category": "test",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "test",
+      "triage_correct": true,
+      "root_cause": "measure_step skips the first point right of the edge",
+      "files_changed": [
+        "native/src/tools/measure.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.64,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.6323352540000542,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/test-off-by-one/.buildpulse/runs/broken-host-debug/20261216-030524-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6374104169999555,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/test-off-by-one/.buildpulse/runs/verify-host-debug/20261216-030524-host-debug"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "warning-implicit-fallthrough",
+      "category": "warning",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "warning",
+      "triage_correct": true,
+      "root_cause": "a missing break in the simulated sensor's switch (-Wimplicit-fallthrough)",
+      "files_changed": [
+        "native/src/sdk/sensor.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.68,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.8844762550000951,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/warning-implicit-fallthrough/.buildpulse/runs/broken-host-debug/20261216-030525-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6773511139999755,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/warning-implicit-fallthrough/.buildpulse/runs/verify-host-debug/20261216-030526-host-debug"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "warning-missing-return",
+      "category": "warning",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "warning",
+      "triage_correct": true,
+      "root_cause": "a non-void function falls off its end (-Wreturn-type)",
+      "files_changed": [
+        "native/src/sdk/profile.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.63,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.6411425449999797,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/warning-missing-return/.buildpulse/runs/broken-host-debug/20261216-030527-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6311393820000148,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/warning-missing-return/.buildpulse/runs/verify-host-debug/20261216-030528-host-debug"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "warning-sign-compare",
+      "category": "warning",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "warning",
+      "triage_correct": true,
+      "root_cause": "int loop index against size() under -Werror (as in the LMI assessment log)",
+      "files_changed": [
+        "native/src/sdk/profile.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.77,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.795109436999951,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/warning-sign-compare/.buildpulse/runs/broken-host-debug/20261216-030529-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.770632679000073,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/warning-sign-compare/.buildpulse/runs/verify-host-debug/20261216-030530-host-debug"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "warning-unused-variable",
+      "category": "warning",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "warning",
+      "triage_correct": true,
+      "root_cause": "unused local variable under -Werror",
+      "files_changed": [
+        "native/src/tools/measure.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.87,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.8648789020001004,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/warning-unused-variable/.buildpulse/runs/broken-host-debug/20261216-030531-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.8684912359999544,
+          "run_dir": "/tmp/buildpulse-eval-1mw57c07/warning-unused-variable/.buildpulse/runs/verify-host-debug/20261216-030531-host-debug"
+        }
+      ],
+      "error": null
+    }
+  ]
+}

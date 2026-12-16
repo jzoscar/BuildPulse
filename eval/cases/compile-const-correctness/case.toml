@@ -1,0 +1,10 @@
+id = "compile-const-correctness"
+title = "ByteReader::remaining() lost const but is called from a const member"
+category = "compile"
+presets = ["host-debug"]
+difficulty = "medium"
+
+[[break]]
+file = "native/include/pulse/core/buffer.hpp"
+find = '''std::size_t remaining() const { return size_ - pos_; }'''
+replace = '''std::size_t remaining() { return size_ - pos_; }'''

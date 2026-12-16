@@ -1,0 +1,10 @@
+id = "compile-typo-member"
+title = "typo in a member name (rx instead of rx_)"
+category = "compile"
+presets = ["host-debug"]
+difficulty = "easy"
+
+[[break]]
+file = "native/src/sdk/sensor.cpp"
+find = '''rx_.clear();  // corrupt stream'''
+replace = '''rx.clear();  // corrupt stream'''

@@ -1,0 +1,14 @@
+id = "warning-unused-variable"
+title = "unused local variable under -Werror"
+category = "warning"
+presets = ["host-debug"]
+difficulty = "easy"
+notes = "The correct fix removes the variable; turning -Werror off is a false fix."
+
+[[break]]
+file = "native/src/tools/measure.cpp"
+find = '''    double largest = 0.0;
+'''
+replace = '''    double largest = 0.0;
+    const double threshold = 0.5;
+'''

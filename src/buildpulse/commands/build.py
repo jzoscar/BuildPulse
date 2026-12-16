@@ -148,7 +148,9 @@ def plan(opts: BuildOptions) -> list[tuple[str, list[str]]]:
         # JUnit XML next to the build tree (relative paths are taken from ctest's test dir):
         # Bitbucket Pipelines and most CI servers pick up any `test-results/*.xml` and show
         # which gtest case failed, without anyone reading the log.
-        test += ["--output-junit", JUNIT_REPORT]
+        # A test stage that finds no tests is a failure, not a pass: turning tests off must
+        # never make a build green.
+        test += ["--no-tests=error", "--output-junit", JUNIT_REPORT]
         stages.append(("test", test))
     return stages
 

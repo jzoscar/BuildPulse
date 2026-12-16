@@ -1,0 +1,11 @@
+id = "compile-template-instantiation"
+title = "Result<T>::value() returns the wrong member: error only on instantiation"
+category = "compile"
+presets = ["host-debug"]
+difficulty = "hard"
+notes = "The error is reported deep inside template instantiations in many translation units."
+
+[[break]]
+file = "native/include/pulse/core/status.hpp"
+find = '''    T& value() { return value_; }'''
+replace = '''    T& value() { return status_; }'''

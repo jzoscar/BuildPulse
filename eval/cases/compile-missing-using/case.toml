@@ -1,0 +1,12 @@
+id = "compile-missing-using"
+title = "message.cpp lost `using core::Code;`"
+category = "compile"
+presets = ["host-debug"]
+difficulty = "easy"
+
+[[break]]
+file = "native/src/sdk/message.cpp"
+find = '''using core::Code;
+
+std::vector<std::uint8_t> encode'''
+replace = '''std::vector<std::uint8_t> encode'''
