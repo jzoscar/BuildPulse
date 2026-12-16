@@ -1,0 +1,10 @@
+id = "cmake-include-dir"
+title = "pulse_core exports the wrong include directory"
+category = "cmake"
+presets = ["host-debug"]
+difficulty = "medium"
+
+[[break]]
+file = "native/CMakeLists.txt"
+find = '''target_include_directories(pulse_core PUBLIC include)'''
+replace = '''target_include_directories(pulse_core PUBLIC inc)'''

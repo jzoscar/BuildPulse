@@ -1,0 +1,13 @@
+id = "cross-lp64-assumption"
+title = "code assumes `unsigned long` is 64-bit: static_assert fails on 32-bit arm7"
+category = "cross"
+presets = ["host-debug", "linux-arm7"]
+difficulty = "hard"
+
+[[break]]
+file = "native/src/core/buffer.cpp"
+find = '''    std::uint64_t bits = 0;
+    std::memcpy(&bits, &value, sizeof bits);  // no type punning'''
+replace = '''    static_assert(sizeof(unsigned long) == 8, "put_f64 needs a 64-bit word");
+    unsigned long bits = 0;
+    std::memcpy(&bits, &value, sizeof bits);  // no type punning'''

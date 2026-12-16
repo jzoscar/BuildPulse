@@ -1,0 +1,11 @@
+id = "compile-missing-include"
+title = "sensor.cpp lost the include of buffer.hpp (ByteReader undeclared)"
+category = "compile"
+presets = ["host-debug"]
+difficulty = "easy"
+
+[[break]]
+file = "native/src/sdk/sensor.cpp"
+find = '''#include "pulse/core/buffer.hpp"
+#include "pulse/core/log.hpp"'''
+replace = '''#include "pulse/core/log.hpp"'''

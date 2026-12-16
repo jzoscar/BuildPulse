@@ -1,0 +1,5 @@
+id = "infra-oom-killed"
+title = "compiler killed by the OOM killer on a small runner"
+category = "infra"
+presets = ["host-debug"]
+difficulty = "medium"

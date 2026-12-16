@@ -60,7 +60,7 @@ jobs:
             build-logs/
             !build-logs/latest
             native/build/linux-arm64/pulse
-            native/build/linux-arm64/pulse_tests
+            native/build/linux-arm64/pulse_*_tests
 
   # Flash the aarch64 build onto a device borrowed from a LabForge rig pool and test it there.
   # Here the rig is LabForge's simulated lab running on the runner; on real hardware the same

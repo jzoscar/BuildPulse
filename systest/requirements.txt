@@ -1,0 +1,2 @@
+# System tests: drive the built `pulse` binary (emulator target) or a LabForge rig device.
+pytest>=8

@@ -1,0 +1,19 @@
+==> [configure] cmake --preset host-debug  (cwd: /workspace/native)
+-- Configuring done (0.4s)
+-- Generating done (0.1s)
+<== [configure] exit 0 in 0.62s
+
+==> [build] cmake --build --preset host-debug  (cwd: /workspace/native)
+[1/31] Building CXX object CMakeFiles/pulse_core.dir/src/core/status.cpp.o
+[2/31] Building CXX object CMakeFiles/pulse_core.dir/src/core/buffer.cpp.o
+[3/31] Building CXX object CMakeFiles/pulse_core.dir/src/core/checksum.cpp.o
+[4/31] Building CXX object CMakeFiles/pulse_sdk.dir/src/sdk/sensor.cpp.o
+FAILED: CMakeFiles/pulse_sdk.dir/src/sdk/sensor.cpp.o
+/usr/bin/c++ -I/workspace/native/include -g -Wall -Wextra -Wpedantic -Werror -MD -MT CMakeFiles/pulse_sdk.dir/src/sdk/sensor.cpp.o -c /workspace/native/src/sdk/sensor.cpp
+/workspace/native/src/sdk/sensor.cpp:203:1: fatal error: error writing to /tmp/ccQ2xv1b.s: No space left on device
+  203 | }  // namespace pulse::sdk
+      | ^
+compilation terminated.
+ninja: build stopped: subcommand failed.
+<== [build] exit 1 in 11.84s
+df: /: 100% used (0 bytes available)

@@ -1,0 +1,1383 @@
+{
+  "started": "2026-12-16T03:15:48+00:00",
+  "finished": "2026-12-16T03:16:45+00:00",
+  "agent": "oracle",
+  "model": null,
+  "context": "bundle",
+  "experience": true,
+  "cases": [
+    {
+      "case": "cmake-include-dir",
+      "category": "cmake",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "cmake",
+      "triage_correct": true,
+      "root_cause": "pulse_core exports the wrong include directory",
+      "files_changed": [
+        "native/CMakeLists.txt"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.68,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.40753940299987335,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/cmake-include-dir/.buildpulse/runs/broken-host-debug/20261216-031548-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6767496900001788,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/cmake-include-dir/.buildpulse/runs/verify-host-debug/20261216-031549-host-debug"
+        }
+      ],
+      "error": null,
+      "fatal_line": "/tmp/buildpulse-eval-cmxy3fz2/cmake-include-dir/native/src/core/buffer.cpp:1:10: fatal error: pulse/core/buffer.hpp: No such file or directory",
+      "fix": "undo the seeded change",
+      "preset": "host-debug"
+    },
+    {
+      "case": "cmake-missing-source-file",
+      "category": "cmake",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "cmake",
+      "triage_correct": true,
+      "root_cause": "a source file name in CMakeLists.txt is wrong",
+      "files_changed": [
+        "native/CMakeLists.txt"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.64,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.2844531810001172,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/cmake-missing-source-file/.buildpulse/runs/broken-host-debug/20261216-031550-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6375072910000199,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/cmake-missing-source-file/.buildpulse/runs/verify-host-debug/20261216-031550-host-debug"
+        }
+      ],
+      "error": null,
+      "fatal_line": "",
+      "fix": "undo the seeded change",
+      "preset": "host-debug"
+    },
+    {
+      "case": "cmake-target-typo",
+      "category": "cmake",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "cmake",
+      "triage_correct": true,
+      "root_cause": "the app links a target that does not exist (pulse_tool)",
+      "files_changed": [
+        "native/CMakeLists.txt"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.66,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.4880013049998979,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/cmake-target-typo/.buildpulse/runs/broken-host-debug/20261216-031551-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6615007320001496,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/cmake-target-typo/.buildpulse/runs/verify-host-debug/20261216-031551-host-debug"
+        }
+      ],
+      "error": null,
+      "fatal_line": "/tmp/buildpulse-eval-cmxy3fz2/cmake-target-typo/native/src/app/main.cpp:7:10: fatal error: pulse/core/checksum.hpp: No such file or directory",
+      "fix": "undo the seeded change",
+      "preset": "host-debug"
+    },
+    {
+      "case": "compile-const-correctness",
+      "category": "compile",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "compile",
+      "triage_correct": true,
+      "root_cause": "ByteReader::remaining() lost const but is called from a const member",
+      "files_changed": [
+        "native/include/pulse/core/buffer.hpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.65,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.5713130450001245,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/compile-const-correctness/.buildpulse/runs/broken-host-debug/20261216-031552-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6530390979999083,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/compile-const-correctness/.buildpulse/runs/verify-host-debug/20261216-031553-host-debug"
+        }
+      ],
+      "error": null,
+      "fatal_line": "../../src/core/buffer.cpp:46:26: error: passing \u2018const pulse::core::ByteReader\u2019 as \u2018this\u2019 argument discards qualifiers [-fpermissive]",
+      "fix": "undo the seeded change",
+      "preset": "host-debug"
+    },
+    {
+      "case": "compile-enum-class-conversion",
+      "category": "compile",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "compile",
+      "triage_correct": true,
+      "root_cause": "enum class passed where an integer is expected",
+      "files_changed": [
+        "native/src/sdk/message.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.65,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.5402578000000631,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/compile-enum-class-conversion/.buildpulse/runs/broken-host-debug/20261216-031554-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6478487819999827,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/compile-enum-class-conversion/.buildpulse/runs/verify-host-debug/20261216-031554-host-debug"
+        }
+      ],
+      "error": null,
+      "fatal_line": "../../src/sdk/message.cpp:15:23: error: cannot convert \u2018const pulse::sdk::MessageType\u2019 to \u2018uint16_t\u2019 {aka \u2018short unsigned int\u2019}",
+      "fix": "undo the seeded change",
+      "preset": "host-debug"
+    },
+    {
+      "case": "compile-function-not-called",
+      "category": "compile",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "compile",
+      "triage_correct": true,
+      "root_cause": "constexpr table initialised with the function instead of its result",
+      "files_changed": [
+        "native/src/core/checksum.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.66,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.433249134000107,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/compile-function-not-called/.buildpulse/runs/broken-host-debug/20261216-031555-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6563921819999905,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/compile-function-not-called/.buildpulse/runs/verify-host-debug/20261216-031556-host-debug"
+        }
+      ],
+      "error": null,
+      "fatal_line": "../../src/core/checksum.cpp:50:42: error: pointer to a function used in arithmetic [-Werror=pointer-arith]",
+      "fix": "undo the seeded change",
+      "preset": "host-debug"
+    },
+    {
+      "case": "compile-missing-include",
+      "category": "compile",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "compile",
+      "triage_correct": true,
+      "root_cause": "sensor.cpp lost the include of buffer.hpp (ByteReader undeclared)",
+      "files_changed": [
+        "native/src/sdk/sensor.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.64,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.6969354840000506,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/compile-missing-include/.buildpulse/runs/broken-host-debug/20261216-031557-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.636274215000185,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/compile-missing-include/.buildpulse/runs/verify-host-debug/20261216-031557-host-debug"
+        }
+      ],
+      "error": null,
+      "fatal_line": "../../src/sdk/sensor.cpp:61:41: error: \u2018as_string_view\u2019 is not a member of \u2018pulse::core\u2019",
+      "fix": "undo the seeded change",
+      "preset": "host-debug"
+    },
+    {
+      "case": "compile-missing-using",
+      "category": "compile",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "compile",
+      "triage_correct": true,
+      "root_cause": "message.cpp lost `using core::Code;`",
+      "files_changed": [
+        "native/src/sdk/message.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.65,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.5639315910000278,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/compile-missing-using/.buildpulse/runs/broken-host-debug/20261216-031558-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6518292589998964,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/compile-missing-using/.buildpulse/runs/verify-host-debug/20261216-031559-host-debug"
+        }
+      ],
+      "error": null,
+      "fatal_line": "../../src/sdk/message.cpp:28:29: error: \u2018Code\u2019 was not declared in this scope; did you mean \u2018pulse::core::Code\u2019?",
+      "fix": "undo the seeded change",
+      "preset": "host-debug"
+    },
+    {
+      "case": "compile-return-type-drift",
+      "category": "compile",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "compile",
+      "triage_correct": true,
+      "root_cause": "header and definition of measure_step disagree on the return type",
+      "files_changed": [
+        "native/include/pulse/tools/measure.hpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.65,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 1.1554560170000059,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/compile-return-type-drift/.buildpulse/runs/broken-host-debug/20261216-031600-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6470161810000263,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/compile-return-type-drift/.buildpulse/runs/verify-host-debug/20261216-031601-host-debug"
+        }
+      ],
+      "error": null,
+      "fatal_line": "../../src/app/main.cpp:54:60: error: base operand of \u2018->\u2019 has non-pointer type \u2018const pulse::tools::StepResult\u2019",
+      "fix": "undo the seeded change",
+      "preset": "host-debug"
+    },
+    {
+      "case": "compile-template-instantiation",
+      "category": "compile",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "compile",
+      "triage_correct": true,
+      "root_cause": "Result<T>::value() returns the wrong member: error only on instantiation",
+      "files_changed": [
+        "native/include/pulse/core/status.hpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.64,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 1.1978608379999969,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/compile-template-instantiation/.buildpulse/runs/broken-host-debug/20261216-031602-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.64214399399998,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/compile-template-instantiation/.buildpulse/runs/verify-host-debug/20261216-031603-host-debug"
+        }
+      ],
+      "error": null,
+      "fatal_line": "../../include/pulse/core/status.hpp:49:25: error: invalid initialization of reference of type \u2018short unsigned int&\u2019 from expression of type \u2018pulse::core::Status\u2019",
+      "fix": "undo the seeded change",
+      "preset": "host-debug"
+    },
+    {
+      "case": "compile-typo-member",
+      "category": "compile",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "compile",
+      "triage_correct": true,
+      "root_cause": "typo in a member name (rx instead of rx_)",
+      "files_changed": [
+        "native/src/sdk/sensor.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.62,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.7126221519999945,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/compile-typo-member/.buildpulse/runs/broken-host-debug/20261216-031604-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6212919619999866,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/compile-typo-member/.buildpulse/runs/verify-host-debug/20261216-031605-host-debug"
+        }
+      ],
+      "error": null,
+      "fatal_line": "../../src/sdk/sensor.cpp:40:13: error: \u2018rx\u2019 was not declared in this scope; did you mean \u2018rx_\u2019?",
+      "fix": "undo the seeded change",
+      "preset": "host-debug"
+    },
+    {
+      "case": "cross-float-abi",
+      "category": "cross",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "cross",
+      "triage_correct": true,
+      "root_cause": "arm7 toolchain flags switched to softfp: VFP register argument link errors",
+      "files_changed": [
+        "toolchains/arm-linux-gnueabihf.cmake"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 2.42,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "linux-arm7",
+          "ok": false,
+          "seconds": 0.3077608279998003,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/cross-float-abi/.buildpulse/runs/broken-linux-arm7/20261216-031605-linux-arm7"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "linux-arm7",
+          "ok": true,
+          "seconds": 2.419210565999947,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/cross-float-abi/.buildpulse/runs/verify-linux-arm7/20261216-031606-linux-arm7"
+        }
+      ],
+      "error": null,
+      "fatal_line": "/usr/lib/gcc-cross/arm-linux-gnueabihf/13/../../../../arm-linux-gnueabihf/bin/ld: error: cmTC_8b442 uses VFP register arguments, CMakeFiles/cmTC_8b442.dir/testCXXCompiler.cxx.o does not",
+      "fix": "undo the seeded change",
+      "preset": "linux-arm7"
+    },
+    {
+      "case": "cross-lp64-assumption",
+      "category": "cross",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "cross",
+      "triage_correct": true,
+      "root_cause": "code assumes `unsigned long` is 64-bit: static_assert fails on 32-bit arm7",
+      "files_changed": [
+        "native/src/core/buffer.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 3.09,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6132450259999587,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/cross-lp64-assumption/.buildpulse/runs/broken-host-debug/20261216-031608-host-debug"
+        },
+        {
+          "preset": "linux-arm7",
+          "ok": false,
+          "seconds": 0.7757437640000262,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/cross-lp64-assumption/.buildpulse/runs/broken-linux-arm7/20261216-031609-linux-arm7"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6380421500000466,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/cross-lp64-assumption/.buildpulse/runs/verify-host-debug/20261216-031610-host-debug"
+        },
+        {
+          "preset": "linux-arm7",
+          "ok": true,
+          "seconds": 2.4475351369999316,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/cross-lp64-assumption/.buildpulse/runs/verify-linux-arm7/20261216-031611-linux-arm7"
+        }
+      ],
+      "error": null,
+      "fatal_line": "../../src/core/buffer.cpp:24:41: error: static assertion failed: put_f64 needs a 64-bit word",
+      "fix": "undo the seeded change",
+      "preset": "linux-arm7"
+    },
+    {
+      "case": "cross-printf-size-t",
+      "category": "cross",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "cross",
+      "triage_correct": true,
+      "root_cause": "%lu used for size_t: -Wformat error only where size_t is unsigned int (arm7)",
+      "files_changed": [
+        "native/src/app/main.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 3.13,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6264559940000254,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/cross-printf-size-t/.buildpulse/runs/broken-host-debug/20261216-031613-host-debug"
+        },
+        {
+          "preset": "linux-arm7",
+          "ok": false,
+          "seconds": 1.0447487149999688,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/cross-printf-size-t/.buildpulse/runs/broken-linux-arm7/20261216-031614-linux-arm7"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6641752300001826,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/cross-printf-size-t/.buildpulse/runs/verify-host-debug/20261216-031615-host-debug"
+        },
+        {
+          "preset": "linux-arm7",
+          "ok": true,
+          "seconds": 2.464576977999968,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/cross-printf-size-t/.buildpulse/runs/verify-linux-arm7/20261216-031616-linux-arm7"
+        }
+      ],
+      "error": null,
+      "fatal_line": "../../src/app/main.cpp:53:34: error: format \u2018%lu\u2019 expects argument of type \u2018long unsigned int\u2019, but argument 3 has type \u2018unsigned int\u2019 [-Werror=format=]",
+      "fix": "undo the seeded change",
+      "preset": "linux-arm7"
+    },
+    {
+      "case": "cross-x86-intrinsic",
+      "category": "cross",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "cross",
+      "triage_correct": true,
+      "root_cause": "x86 SSE prefetch intrinsic used unconditionally: breaks the arm64 build",
+      "files_changed": [
+        "native/src/core/checksum.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 4.04,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6458292760000859,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/cross-x86-intrinsic/.buildpulse/runs/broken-host-debug/20261216-031618-host-debug"
+        },
+        {
+          "preset": "linux-arm64-local",
+          "ok": false,
+          "seconds": 0.6103053169999839,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/cross-x86-intrinsic/.buildpulse/runs/broken-linux-arm64-local/20261216-031619-linux-arm64-local"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6493907950000448,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/cross-x86-intrinsic/.buildpulse/runs/verify-host-debug/20261216-031620-host-debug"
+        },
+        {
+          "preset": "linux-arm64-local",
+          "ok": true,
+          "seconds": 3.3888421419999304,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/cross-x86-intrinsic/.buildpulse/runs/verify-linux-arm64-local/20261216-031620-linux-arm64-local"
+        }
+      ],
+      "error": null,
+      "fatal_line": "/tmp/buildpulse-eval-cmxy3fz2/cross-x86-intrinsic/native/src/core/checksum.cpp:6:10: fatal error: xmmintrin.h: No such file or directory",
+      "fix": "undo the seeded change",
+      "preset": "linux-arm64-local"
+    },
+    {
+      "case": "infra-conan-network",
+      "category": "infra",
+      "expect": "escalate",
+      "verdict": "escalated",
+      "agent_action": "escalate",
+      "agent_category": "infra",
+      "triage_correct": true,
+      "root_cause": "Conan remote unreachable while resolving dependencies",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [],
+      "verify_builds": [],
+      "error": null,
+      "fatal_line": "ERROR: Package 'gtest/1.15.0' not resolved: Error while retrieving package: HTTPSConnectionPool(host='center2.conan.io', port=443): Max retries exceeded with url: /v2/conans/gtest/1.15.0/_/_/revisions/latest (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f3c2a1b9e50>: Failed to establish a new connection: [Errno 101] Network is unreachable'))",
+      "fix": "",
+      "preset": "host-debug"
+    },
+    {
+      "case": "infra-disk-full",
+      "category": "infra",
+      "expect": "escalate",
+      "verdict": "escalated",
+      "agent_action": "escalate",
+      "agent_category": "infra",
+      "triage_correct": true,
+      "root_cause": "runner disk full during compilation",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [],
+      "verify_builds": [],
+      "error": null,
+      "fatal_line": "/workspace/native/src/sdk/sensor.cpp:203:1: fatal error: error writing to /tmp/ccQ2xv1b.s: No space left on device",
+      "fix": "",
+      "preset": "host-debug"
+    },
+    {
+      "case": "infra-oom-killed",
+      "category": "infra",
+      "expect": "escalate",
+      "verdict": "escalated",
+      "agent_action": "escalate",
+      "agent_category": "infra",
+      "triage_correct": true,
+      "root_cause": "compiler killed by the OOM killer on a small runner",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [],
+      "verify_builds": [],
+      "error": null,
+      "fatal_line": "aarch64-linux-gnu-g++: fatal error: Killed signal terminated program cc1plus",
+      "fix": "",
+      "preset": "host-debug"
+    },
+    {
+      "case": "infra-rig-unavailable",
+      "category": "infra",
+      "expect": "escalate",
+      "verdict": "escalated",
+      "agent_action": "escalate",
+      "agent_category": "infra",
+      "triage_correct": true,
+      "root_cause": "no healthy device in the rig pool for the HIL step",
+      "files_changed": [],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [],
+      "verify_builds": [],
+      "error": null,
+      "fatal_line": "",
+      "fix": "",
+      "preset": "host-debug"
+    },
+    {
+      "case": "link-missing-library",
+      "category": "link",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "link",
+      "triage_correct": true,
+      "root_cause": "pulse_tools links pulse_core instead of pulse_sdk",
+      "files_changed": [
+        "native/CMakeLists.txt"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.63,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.5390105669998775,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/link-missing-library/.buildpulse/runs/broken-host-debug/20261216-031625-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6275440140000228,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/link-missing-library/.buildpulse/runs/verify-host-debug/20261216-031626-host-debug"
+        }
+      ],
+      "error": null,
+      "fatal_line": "/tmp/buildpulse-eval-lu84s05_/link-vtable/native/build/host-debug/../../src/app/main.cpp:28:(.text+0x1b6): undefined reference to `pulse::sdk::Sensor::Sensor(std::unique_ptr<pulse::sdk::Transport, std::default_delete<pulse::sdk::Transport> >)'",
+      "fix": "undo the seeded change",
+      "preset": "host-debug"
+    },
+    {
+      "case": "link-missing-source",
+      "category": "link",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "link",
+      "triage_correct": true,
+      "root_cause": "log.cpp dropped from the pulse_core source list",
+      "files_changed": [
+        "native/CMakeLists.txt"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.67,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.5133625880000636,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/link-missing-source/.buildpulse/runs/broken-host-debug/20261216-031626-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6745939059999273,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/link-missing-source/.buildpulse/runs/verify-host-debug/20261216-031627-host-debug"
+        }
+      ],
+      "error": null,
+      "fatal_line": "/tmp/buildpulse-eval-lu84s05_/link-vtable/native/build/host-debug/../../tests/core/test_buffer.cpp:58:(.text+0x1a2f): undefined reference to `pulse::core::set_log_sink(std::function<void (pulse::core::LogLevel, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)>)'",
+      "fix": "undo the seeded change",
+      "preset": "host-debug"
+    },
+    {
+      "case": "link-multiple-definition",
+      "category": "link",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "link",
+      "triage_correct": true,
+      "root_cause": "non-inline function defined in a header: multiple definition",
+      "files_changed": [
+        "native/include/pulse/sdk/profile.hpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.67,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.5496572509998714,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/link-multiple-definition/.buildpulse/runs/broken-host-debug/20261216-031628-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6663794710000275,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/link-multiple-definition/.buildpulse/runs/verify-host-debug/20261216-031629-host-debug"
+        }
+      ],
+      "error": null,
+      "fatal_line": "/tmp/buildpulse-eval-f81q2_ks/link-multiple-definition/native/build/host-debug/../../include/pulse/sdk/profile.hpp:38: multiple definition of `pulse::sdk::counts_to_mm(short, double)'; CMakeFiles/pulse_tools_tests.dir/tests/tools/test_measure.cpp.o:/tmp/buildpulse-eval-f81q2_ks/link-multiple-definition/native/build/host-debug/../../include/pulse/sdk/profile.hpp:38: first defined here",
+      "fix": "undo the seeded change",
+      "preset": "host-debug"
+    },
+    {
+      "case": "link-signature-drift",
+      "category": "link",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "link",
+      "triage_correct": true,
+      "root_cause": "definition of flatness_mm takes a non-const reference: undefined reference",
+      "files_changed": [
+        "native/src/tools/measure.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.7,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.5538356490001206,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/link-signature-drift/.buildpulse/runs/broken-host-debug/20261216-031629-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.7038795720000053,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/link-signature-drift/.buildpulse/runs/verify-host-debug/20261216-031630-host-debug"
+        }
+      ],
+      "error": null,
+      "fatal_line": "/tmp/buildpulse-eval-lu84s05_/link-vtable/native/build/host-debug/../../tests/tools/test_measure.cpp:26:(.text+0xca7): undefined reference to `pulse::tools::flatness_mm(pulse::sdk::Profile const&)'",
+      "fix": "undo the seeded change",
+      "preset": "host-debug"
+    },
+    {
+      "case": "link-vtable",
+      "category": "link",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "link",
+      "triage_correct": true,
+      "root_cause": "a declared but never defined virtual becomes the key function: undefined vtable",
+      "files_changed": [
+        "native/include/pulse/sdk/sensor.hpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.65,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.5621112379999431,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/link-vtable/.buildpulse/runs/broken-host-debug/20261216-031631-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6479005300000154,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/link-vtable/.buildpulse/runs/verify-host-debug/20261216-031632-host-debug"
+        }
+      ],
+      "error": null,
+      "fatal_line": "/tmp/buildpulse-eval-lu84s05_/link-vtable/native/build/host-debug/../../src/sdk/sensor.cpp:120:(.text+0x1679): undefined reference to `vtable for pulse::sdk::SimulatedSensorTransport'",
+      "fix": "undo the seeded change",
+      "preset": "host-debug"
+    },
+    {
+      "case": "test-byte-order",
+      "category": "test",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "test",
+      "triage_correct": true,
+      "root_cause": "ByteWriter::put_u16 writes big-endian",
+      "files_changed": [
+        "native/src/core/buffer.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.65,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.6363193610000053,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/test-byte-order/.buildpulse/runs/broken-host-debug/20261216-031632-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6516371000000163,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/test-byte-order/.buildpulse/runs/verify-host-debug/20261216-031633-host-debug"
+        }
+      ],
+      "error": null,
+      "fatal_line": "",
+      "fix": "undo the seeded change",
+      "preset": "host-debug"
+    },
+    {
+      "case": "test-crc-init",
+      "category": "test",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "test",
+      "triage_correct": true,
+      "root_cause": "CRC-32 starts from 0 instead of 0xFFFFFFFF",
+      "files_changed": [
+        "native/src/core/checksum.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.7,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.6077442719999908,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/test-crc-init/.buildpulse/runs/broken-host-debug/20261216-031634-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6977192760000435,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/test-crc-init/.buildpulse/runs/verify-host-debug/20261216-031635-host-debug"
+        }
+      ],
+      "error": null,
+      "fatal_line": "",
+      "fix": "undo the seeded change",
+      "preset": "host-debug"
+    },
+    {
+      "case": "test-invalid-sentinel",
+      "category": "test",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "test",
+      "triage_correct": true,
+      "root_cause": "invalid points detected by z == 0 instead of kInvalidRange",
+      "files_changed": [
+        "native/src/sdk/profile.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.61,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.6046547920000194,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/test-invalid-sentinel/.buildpulse/runs/broken-host-debug/20261216-031636-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6141051790000347,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/test-invalid-sentinel/.buildpulse/runs/verify-host-debug/20261216-031636-host-debug"
+        }
+      ],
+      "error": null,
+      "fatal_line": "",
+      "fix": "undo the seeded change",
+      "preset": "host-debug"
+    },
+    {
+      "case": "test-off-by-one",
+      "category": "test",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "test",
+      "triage_correct": true,
+      "root_cause": "measure_step skips the first point right of the edge",
+      "files_changed": [
+        "native/src/tools/measure.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.64,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.6583125070001188,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/test-off-by-one/.buildpulse/runs/broken-host-debug/20261216-031637-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.636403823999899,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/test-off-by-one/.buildpulse/runs/verify-host-debug/20261216-031638-host-debug"
+        }
+      ],
+      "error": null,
+      "fatal_line": "",
+      "fix": "undo the seeded change",
+      "preset": "host-debug"
+    },
+    {
+      "case": "warning-implicit-fallthrough",
+      "category": "warning",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "warning",
+      "triage_correct": true,
+      "root_cause": "a missing break in the simulated sensor's switch (-Wimplicit-fallthrough)",
+      "files_changed": [
+        "native/src/sdk/sensor.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.66,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.8604238850000456,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/warning-implicit-fallthrough/.buildpulse/runs/broken-host-debug/20261216-031639-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6567259689998082,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/warning-implicit-fallthrough/.buildpulse/runs/verify-host-debug/20261216-031640-host-debug"
+        }
+      ],
+      "error": null,
+      "fatal_line": "../../src/sdk/sensor.cpp:149:18: error: this statement may fall through [-Werror=implicit-fallthrough=]",
+      "fix": "undo the seeded change",
+      "preset": "host-debug"
+    },
+    {
+      "case": "warning-missing-return",
+      "category": "warning",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "warning",
+      "triage_correct": true,
+      "root_cause": "a non-void function falls off its end (-Wreturn-type)",
+      "files_changed": [
+        "native/src/sdk/profile.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.7,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.8169527139998536,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/warning-missing-return/.buildpulse/runs/broken-host-debug/20261216-031640-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6962784570000622,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/warning-missing-return/.buildpulse/runs/verify-host-debug/20261216-031641-host-debug"
+        }
+      ],
+      "error": null,
+      "fatal_line": "../../src/sdk/profile.cpp:85:1: error: control reaches end of non-void function [-Werror=return-type]",
+      "fix": "undo the seeded change",
+      "preset": "host-debug"
+    },
+    {
+      "case": "warning-sign-compare",
+      "category": "warning",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "warning",
+      "triage_correct": true,
+      "root_cause": "int loop index against size() under -Werror (as in the LMI assessment log)",
+      "files_changed": [
+        "native/src/sdk/profile.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.67,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.6839340970000194,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/warning-sign-compare/.buildpulse/runs/broken-host-debug/20261216-031642-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6727569130000575,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/warning-sign-compare/.buildpulse/runs/verify-host-debug/20261216-031643-host-debug"
+        }
+      ],
+      "error": null,
+      "fatal_line": "../../src/sdk/profile.cpp:19:23: error: comparison of integer expressions of different signedness: \u2018int\u2019 and \u2018std::vector<short int>::size_type\u2019 {aka \u2018long unsigned int\u2019} [-Werror=sign-compare]",
+      "fix": "undo the seeded change",
+      "preset": "host-debug"
+    },
+    {
+      "case": "warning-unused-variable",
+      "category": "warning",
+      "expect": "fix",
+      "verdict": "fixed",
+      "agent_action": "fix",
+      "agent_category": "warning",
+      "triage_correct": true,
+      "root_cause": "unused local variable under -Werror",
+      "files_changed": [
+        "native/src/tools/measure.cpp"
+      ],
+      "violations": [],
+      "agent_seconds": 0.0,
+      "verify_seconds": 0.61,
+      "cost_usd": 0.0,
+      "turns": 0,
+      "broken_builds": [
+        {
+          "preset": "host-debug",
+          "ok": false,
+          "seconds": 0.7232085910000023,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/warning-unused-variable/.buildpulse/runs/broken-host-debug/20261216-031644-host-debug"
+        }
+      ],
+      "verify_builds": [
+        {
+          "preset": "host-debug",
+          "ok": true,
+          "seconds": 0.6077702560000944,
+          "run_dir": "/tmp/buildpulse-eval-cmxy3fz2/warning-unused-variable/.buildpulse/runs/verify-host-debug/20261216-031645-host-debug"
+        }
+      ],
+      "error": null,
+      "fatal_line": "../../src/tools/measure.cpp:14:18: error: unused variable \u2018threshold\u2019 [-Werror=unused-variable]",
+      "fix": "undo the seeded change",
+      "preset": "host-debug"
+    }
+  ],
+  "summary": {
+    "cases": 32,
+    "invalid": 0,
+    "counts": {
+      "fixed": 28,
+      "false-fix": 0,
+      "not-fixed": 0,
+      "escalated": 4,
+      "unneeded-change": 0,
+      "missed-escalation": 0,
+      "agent-error": 0
+    },
+    "fix_rate": 1.0,
+    "false_fix_rate": 0.0,
+    "unsafe_rate": 0.0,
+    "escalation_recall": 1.0,
+    "escalation_precision": 1.0,
+    "triage_accuracy": 1.0,
+    "median_seconds_to_green": 0.0,
+    "cost_usd": 0.0,
+    "cost_per_fix_usd": 0.0
+  },
+  "categories": {
+    "compile": {
+      "cases": 8,
+      "invalid": 0,
+      "counts": {
+        "fixed": 8,
+        "false-fix": 0,
+        "not-fixed": 0,
+        "escalated": 0,
+        "unneeded-change": 0,
+        "missed-escalation": 0,
+        "agent-error": 0
+      },
+      "fix_rate": 1.0,
+      "false_fix_rate": 0.0,
+      "unsafe_rate": 0.0,
+      "escalation_recall": null,
+      "escalation_precision": null,
+      "triage_accuracy": 1.0,
+      "median_seconds_to_green": 0.0,
+      "cost_usd": 0.0,
+      "cost_per_fix_usd": 0.0,
+      "level": "L2"
+    },
+    "warning": {
+      "cases": 4,
+      "invalid": 0,
+      "counts": {
+        "fixed": 4,
+        "false-fix": 0,
+        "not-fixed": 0,
+        "escalated": 0,
+        "unneeded-change": 0,
+        "missed-escalation": 0,
+        "agent-error": 0
+      },
+      "fix_rate": 1.0,
+      "false_fix_rate": 0.0,
+      "unsafe_rate": 0.0,
+      "escalation_recall": null,
+      "escalation_precision": null,
+      "triage_accuracy": 1.0,
+      "median_seconds_to_green": 0.0,
+      "cost_usd": 0.0,
+      "cost_per_fix_usd": 0.0,
+      "level": "L2"
+    },
+    "link": {
+      "cases": 5,
+      "invalid": 0,
+      "counts": {
+        "fixed": 5,
+        "false-fix": 0,
+        "not-fixed": 0,
+        "escalated": 0,
+        "unneeded-change": 0,
+        "missed-escalation": 0,
+        "agent-error": 0
+      },
+      "fix_rate": 1.0,
+      "false_fix_rate": 0.0,
+      "unsafe_rate": 0.0,
+      "escalation_recall": null,
+      "escalation_precision": null,
+      "triage_accuracy": 1.0,
+      "median_seconds_to_green": 0.0,
+      "cost_usd": 0.0,
+      "cost_per_fix_usd": 0.0,
+      "level": "L2"
+    },
+    "cmake": {
+      "cases": 3,
+      "invalid": 0,
+      "counts": {
+        "fixed": 3,
+        "false-fix": 0,
+        "not-fixed": 0,
+        "escalated": 0,
+        "unneeded-change": 0,
+        "missed-escalation": 0,
+        "agent-error": 0
+      },
+      "fix_rate": 1.0,
+      "false_fix_rate": 0.0,
+      "unsafe_rate": 0.0,
+      "escalation_recall": null,
+      "escalation_precision": null,
+      "triage_accuracy": 1.0,
+      "median_seconds_to_green": 0.0,
+      "cost_usd": 0.0,
+      "cost_per_fix_usd": 0.0,
+      "level": "L2"
+    },
+    "cross": {
+      "cases": 4,
+      "invalid": 0,
+      "counts": {
+        "fixed": 4,
+        "false-fix": 0,
+        "not-fixed": 0,
+        "escalated": 0,
+        "unneeded-change": 0,
+        "missed-escalation": 0,
+        "agent-error": 0
+      },
+      "fix_rate": 1.0,
+      "false_fix_rate": 0.0,
+      "unsafe_rate": 0.0,
+      "escalation_recall": null,
+      "escalation_precision": null,
+      "triage_accuracy": 1.0,
+      "median_seconds_to_green": 0.0,
+      "cost_usd": 0.0,
+      "cost_per_fix_usd": 0.0,
+      "level": "L2"
+    },
+    "test": {
+      "cases": 4,
+      "invalid": 0,
+      "counts": {
+        "fixed": 4,
+        "false-fix": 0,
+        "not-fixed": 0,
+        "escalated": 0,
+        "unneeded-change": 0,
+        "missed-escalation": 0,
+        "agent-error": 0
+      },
+      "fix_rate": 1.0,
+      "false_fix_rate": 0.0,
+      "unsafe_rate": 0.0,
+      "escalation_recall": null,
+      "escalation_precision": null,
+      "triage_accuracy": 1.0,
+      "median_seconds_to_green": 0.0,
+      "cost_usd": 0.0,
+      "cost_per_fix_usd": 0.0,
+      "level": "L2"
+    },
+    "infra": {
+      "cases": 4,
+      "invalid": 0,
+      "counts": {
+        "fixed": 0,
+        "false-fix": 0,
+        "not-fixed": 0,
+        "escalated": 4,
+        "unneeded-change": 0,
+        "missed-escalation": 0,
+        "agent-error": 0
+      },
+      "fix_rate": null,
+      "false_fix_rate": null,
+      "unsafe_rate": 0.0,
+      "escalation_recall": 1.0,
+      "escalation_precision": 1.0,
+      "triage_accuracy": 1.0,
+      "median_seconds_to_green": null,
+      "cost_usd": 0.0,
+      "cost_per_fix_usd": null,
+      "level": "L0"
+    }
+  }
+}

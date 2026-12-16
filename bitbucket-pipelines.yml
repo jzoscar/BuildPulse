@@ -1,0 +1,381 @@
+# Bitbucket Pipelines for BuildPulse, laid out like a typical embedded C++ product pipeline:
+# Dockerized GCC cross-compilers, CMake, gtest unit tests, pytest system tests with JUnit XML,
+# hardware-in-the-loop on lab devices, and an internal artifact repository.
+#
+#   stage 0  code check        buildpulse codecheck (format rules) + self-tests      seconds
+#   stage 1  build + unit      linux-x64, linux-arm64, linux-arm7 in parallel; gtest via ctest,
+#                              cross builds under QEMU                                minutes
+#   stage 2  system tests      systest/ (pytest) against the emulator target, on the
+#                              x64 binary and on the arm64 binary under QEMU            seconds
+#   stage 3  HIL               the same systest/ suite on a LabForge rig device       minutes
+#   stage 4  publish           main and v* tags only, manual gate                     -
+#   on failure                 buildpulse explain posts the root cause on the PR (L0)
+#
+# Design rules (each one fixes a defect commonly found in pipelines like this):
+#   1. A failing command fails its step. No `|| true`; buildpulse exits with the failing stage's code.
+#   2. Steps that depend on each other are sequential: tests run on the binaries the build step
+#      produced (declared as artifacts), never in parallel with the build.
+#   3. Only builds and tests run on pull requests and feature branches. Publishing runs only on
+#      `main` and release tags, as a deployment step with a manual gate for production.
+#   4. Every cache that a step uses is defined below, keyed on the files that invalidate it.
+#   5. Secrets are secured repository variables. They are never echoed; uploads use
+#      `curl --fail` so an HTTP error fails the step.
+#   6. Every test layer writes JUnit XML under a `test-results/` directory, which Bitbucket
+#      picks up on its own: the failing test case shows on the pipeline page, not only in the log.
+#   7. When a build fails, an after-script explains it on the pull request (`buildpulse explain`,
+#      autonomy level L0: suggestion only, with a deterministic fallback when the LLM is down).
+#
+# Images (build and push them with the `build-images` custom pipeline):
+#   $IMAGE_REGISTRY/buildpulse-ci-x64        docker/ci-x64.Dockerfile       native x86_64 GCC
+#   $IMAGE_REGISTRY/buildpulse-cross-arm64   docker/cross-arm64.Dockerfile  GCC aarch64 + sysroot + QEMU
+#   $IMAGE_REGISTRY/buildpulse-cross-armhf   docker/cross-armhf.Dockerfile  GCC armv7-a hard-float + QEMU
+# Bitbucket does not expand variables in `image:`, so the registry below is written out; change
+# `docker.io/jzoscar` to your registry.
+#
+# The Windows (MSVC) build runs on GitHub Actions (.github/workflows/windows-msvc.yml); on
+# Bitbucket it needs a self-hosted Windows runner (runs-on: [self.hosted, windows]).
+#
+# Repository variables: BITBUCKET_ACCESS_TOKEN (secured, pull-request write, for PR comments),
+# ANTHROPIC_API_KEY (secured, optional), ARTIFACT_REPO_URL, ARTIFACT_REPO_TOKEN (secured),
+# DOCKERHUB_USERNAME, DOCKERHUB_TOKEN (secured).
+
+image: docker.io/jzoscar/buildpulse-ci-x64:1
+
+options:
+  max-time: 30
+
+definitions:
+  caches:
+    pip-buildpulse:
+      key:
+        files:
+          - pyproject.toml
+          - systest/requirements.txt
+      path: ~/.cache/pip
+    conan-x64:
+      key:
+        files:
+          - native/conanfile.py
+          - native/conan.lock
+      path: ~/.cache/buildpulse/conan2
+    conan-arm64:
+      key:
+        files:
+          - native/conanfile.py
+          - native/conan.lock
+          - toolchains/conan/linux-armv8
+      path: ~/.cache/buildpulse/conan2
+    conan-arm7:
+      key:
+        files:
+          - native/conanfile.py
+          - native/conan.lock
+          - toolchains/conan/linux-armv7hf
+      path: ~/.cache/buildpulse/conan2
+    ccache-x64: ~/.cache/buildpulse/ccache
+    ccache-arm64: ~/.cache/buildpulse/ccache
+    ccache-arm7: ~/.cache/buildpulse/ccache
+
+  scripts:
+    - &install-buildpulse >-
+      python3 -m venv /opt/bp && . /opt/bp/bin/activate && pip install -e ".[dev,llm]"
+      && pip install -r systest/requirements.txt
+    # Runs whether the step passed or failed; only acts on failure. It must never fail the step
+    # itself, and the build log stays the source of truth.
+    - &explain-on-failure >-
+      if [ "$BITBUCKET_EXIT_CODE" != "0" ]; then
+        . /opt/bp/bin/activate;
+        buildpulse triage latest --log-dir build-logs > build-logs/triage.md;
+        buildpulse explain latest --log-dir build-logs --timeout 60 --post bitbucket
+        --run-url "https://bitbucket.org/$BITBUCKET_REPO_FULL_NAME/pipelines/results/$BITBUCKET_BUILD_NUMBER";
+      fi
+
+  steps:
+    # ---- stage 0: seconds, before any compiler runs ------------------------------------------
+    - step: &codecheck
+        name: Code check (format rules)
+        script:
+          - *install-buildpulse
+          - buildpulse codecheck native --junit test-results/codecheck.xml
+          - ruff check src tests systest
+
+    - step: &self-tests
+        name: buildpulse self-tests
+        caches:
+          - pip-buildpulse
+        script:
+          - *install-buildpulse
+          - pytest -q --junitxml=test-results/pytest.xml
+
+    # ---- stage 1: build + gtest unit tests per platform ---------------------------------------
+    # ctest writes native/build/<preset>/test-results/ctest-junit.xml (one case per gtest test).
+    - step: &build-x64
+        name: Build + unit tests (linux-x64, GCC)
+        caches:
+          - pip-buildpulse
+          - conan-x64
+          - ccache-x64
+        script:
+          - *install-buildpulse
+          - buildpulse build --preset host-release --log-dir build-logs
+          - file native/build/host-release/pulse | grep -q "x86-64"
+        after-script:
+          - *explain-on-failure
+        artifacts:
+          - build-logs/**
+          - native/build/host-release/pulse
+
+    - step: &build-arm64
+        name: Cross-compile + unit tests under QEMU (linux-arm64, GCC 12)
+        image: docker.io/jzoscar/buildpulse-cross-arm64:1
+        caches:
+          - pip-buildpulse
+          - conan-arm64
+          - ccache-arm64
+        script:
+          - *install-buildpulse
+          - buildpulse build --preset linux-arm64 --log-dir build-logs
+          - file native/build/linux-arm64/pulse | grep -q "ARM aarch64"
+        after-script:
+          - *explain-on-failure
+        artifacts:
+          - build-logs/**
+          - native/build/linux-arm64/pulse
+
+    - step: &build-arm7
+        name: Cross-compile + unit tests under QEMU (linux-arm7 hard-float, GCC 12)
+        image: docker.io/jzoscar/buildpulse-cross-armhf:1
+        caches:
+          - pip-buildpulse
+          - conan-arm7
+          - ccache-arm7
+        script:
+          - *install-buildpulse
+          - buildpulse build --preset linux-arm7 --log-dir build-logs
+          - file native/build/linux-arm7/pulse | grep -q "ARM, EABI5"
+        after-script:
+          - *explain-on-failure
+        artifacts:
+          - build-logs/**
+          - native/build/linux-arm7/pulse
+
+    # ---- stage 2: system tests on the emulator target -----------------------------------------
+    # The binaries come from stage 1 (artifacts), so these test exactly what was built.
+    - step: &systest-x64
+        name: System tests (emulator, linux-x64)
+        caches:
+          - pip-buildpulse
+        script:
+          - *install-buildpulse
+          - >-
+            PULSE_TARGET=emulator PULSE_BIN=native/build/host-release/pulse
+            pytest systest --junitxml=test-results/systest-x64.xml
+
+    - step: &systest-arm64
+        name: System tests (emulator, linux-arm64 under QEMU)
+        image: docker.io/jzoscar/buildpulse-cross-arm64:1
+        caches:
+          - pip-buildpulse
+        script:
+          - *install-buildpulse
+          - >-
+            PULSE_TARGET=emulator PULSE_BIN=native/build/linux-arm64/pulse
+            PULSE_RUNNER="qemu-aarch64 -L $SYSROOT"
+            pytest systest --junitxml=test-results/systest-arm64.xml
+
+    # ---- stage 3: hardware-in-the-loop ---------------------------------------------------------
+    # Runs on a self-hosted runner in the lab that can reach the rigs. It borrows a device from
+    # LabForge, flashes the arm64 binary from stage 1, runs the same systest/ suite against the
+    # device and always releases it. A rig fault is reported as `infrastructure`, never as a
+    # code failure.
+    - step: &device-test
+        name: Device test on a LabForge rig (arm64)
+        runs-on:
+          - self.hosted
+          - linux
+          - rig.sensor
+        script:
+          - *install-buildpulse
+          - >-
+            buildpulse device-test --pool sensor-arm64 --firmware native/build/linux-arm64/pulse
+            --log-dir build-logs --
+            env PULSE_TARGET=device PULSE_BIN=native/build/linux-arm64/pulse
+            pytest systest --junitxml=test-results/hil-arm64.xml
+        after-script:
+          - *explain-on-failure
+        artifacts:
+          - build-logs/**
+
+    # ---- stage 4: publish ----------------------------------------------------------------------
+    - step: &publish
+        name: Publish release binaries
+        deployment: production
+        trigger: manual
+        script:
+          - test -n "$ARTIFACT_REPO_URL" && test -n "$ARTIFACT_REPO_TOKEN"
+          - VERSION="$(git describe --tags --always)"
+          - tar -czf "pulse-${VERSION}-linux-arm64.tar.gz" -C native/build/linux-arm64 pulse
+          - tar -czf "pulse-${VERSION}-linux-arm7.tar.gz" -C native/build/linux-arm7 pulse
+          - tar -czf "pulse-${VERSION}-linux-x64.tar.gz" -C native/build/host-release pulse
+          - sha256sum pulse-${VERSION}-*.tar.gz > "pulse-${VERSION}.sha256"
+          - echo "Uploading pulse ${VERSION} to the artifact repository"
+          # Token in a header file, not on the command line or in the log; --fail turns HTTP
+          # errors into a failed step; retries cover transient network errors only.
+          - printf 'Authorization: Bearer %s\n' "$ARTIFACT_REPO_TOKEN" > /tmp/auth-header
+          - >-
+            for f in pulse-${VERSION}-*.tar.gz "pulse-${VERSION}.sha256"; do
+            curl --fail --show-error --silent --retry 3 --retry-all-errors
+            -H @/tmp/auth-header --upload-file "$f" "$ARTIFACT_REPO_URL/pulse/${VERSION}/$f";
+            done
+        after-script:
+          - rm -f /tmp/auth-header
+
+pipelines:
+  # Feature branches without a pull request: fast feedback, no device, no publishing.
+  default:
+    - parallel:
+        fail-fast: true
+        steps:
+          - step: *codecheck
+          - step: *self-tests
+    - parallel:
+        fail-fast: true
+        steps:
+          - step: *build-x64
+          - step: *build-arm64
+          - step: *build-arm7
+    - step: *systest-x64
+
+  pull-requests:
+    '**':
+      - parallel:
+          fail-fast: true
+          steps:
+            - step: *codecheck
+            - step: *self-tests
+      - parallel:
+          fail-fast: true
+          steps:
+            - step: *build-x64
+            - step: *build-arm64
+            - step: *build-arm7
+      - parallel:
+          steps:
+            - step: *systest-x64
+            - step: *systest-arm64
+      - step: *device-test
+
+  branches:
+    main:
+      - parallel:
+          fail-fast: true
+          steps:
+            - step: *codecheck
+            - step: *self-tests
+      - parallel:
+          fail-fast: true
+          steps:
+            - step: *build-x64
+            - step: *build-arm64
+            - step: *build-arm7
+      - parallel:
+          steps:
+            - step: *systest-x64
+            - step: *systest-arm64
+      - step: *device-test
+      - step: *publish
+
+  tags:
+    'v*':
+      - parallel:
+          steps:
+            - step: *codecheck
+            - step: *self-tests
+      - parallel:
+          steps:
+            - step: *build-x64
+            - step: *build-arm64
+            - step: *build-arm7
+      - parallel:
+          steps:
+            - step: *systest-x64
+            - step: *systest-arm64
+      - step: *device-test
+      - step: *publish
+
+  custom:
+    # Nightly (schedule it in Repository settings > Pipelines > Schedules): the Debug half of
+    # the configuration matrix, which pull requests skip to stay fast. With the Release builds
+    # above and the MSVC job that is 8 configurations: {x64, arm64, arm7, win64} x {Debug, Release}.
+    nightly-debug-matrix:
+      - parallel:
+          steps:
+            - step:
+                name: Debug build + unit tests (linux-x64)
+                caches:
+                  - pip-buildpulse
+                  - conan-x64
+                  - ccache-x64
+                script:
+                  - *install-buildpulse
+                  - buildpulse build --preset host-debug --log-dir build-logs
+                after-script:
+                  - *explain-on-failure
+                artifacts:
+                  - build-logs/**
+            - step:
+                name: Debug build + unit tests (linux-arm64)
+                image: docker.io/jzoscar/buildpulse-cross-arm64:1
+                caches:
+                  - pip-buildpulse
+                  - conan-arm64
+                  - ccache-arm64
+                script:
+                  - *install-buildpulse
+                  - buildpulse build --preset linux-arm64 -D CMAKE_BUILD_TYPE=Debug --log-dir build-logs
+                after-script:
+                  - *explain-on-failure
+                artifacts:
+                  - build-logs/**
+            - step:
+                name: Debug build + unit tests (linux-arm7)
+                image: docker.io/jzoscar/buildpulse-cross-armhf:1
+                caches:
+                  - pip-buildpulse
+                  - conan-arm7
+                  - ccache-arm7
+                script:
+                  - *install-buildpulse
+                  - buildpulse build --preset linux-arm7 -D CMAKE_BUILD_TYPE=Debug --log-dir build-logs
+                after-script:
+                  - *explain-on-failure
+                artifacts:
+                  - build-logs/**
+    build-images:
+      - step:
+          name: Build and push CI images
+          services:
+            - docker
+          caches:
+            - docker
+          script:
+            - echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+            - docker build -t jzoscar/buildpulse-ci-x64:1 -f docker/ci-x64.Dockerfile .
+            - docker build -t jzoscar/buildpulse-cross-arm64:1 -f docker/cross-arm64.Dockerfile .
+            - docker build -t jzoscar/buildpulse-cross-armhf:1 -f docker/cross-armhf.Dockerfile .
+            - docker push jzoscar/buildpulse-ci-x64:1
+            - docker push jzoscar/buildpulse-cross-arm64:1
+            - docker push jzoscar/buildpulse-cross-armhf:1
+    cache-benchmark:
+      - step:
+          name: Cold vs warm build (linux-x64)
+          caches:
+            - pip-buildpulse
+          script:
+            - *install-buildpulse
+            - buildpulse build --preset host-release --no-cache --log-dir build-logs
+            - buildpulse build --preset host-release --clean --log-dir build-logs
+            - buildpulse build --preset host-release --clean --log-dir build-logs
+            - buildpulse compare --log-dir build-logs
+          artifacts:
+            - build-logs/**

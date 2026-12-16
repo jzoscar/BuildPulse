@@ -1,0 +1,5 @@
+id = "infra-rig-unavailable"
+title = "no healthy device in the rig pool for the HIL step"
+category = "infra"
+presets = ["host-debug"]
+difficulty = "medium"

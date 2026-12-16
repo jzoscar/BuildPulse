@@ -7,3 +7,4 @@ native/build/
 build.log
 .DS_Store
 .buildpulse/
+test-results/

@@ -1,0 +1,10 @@
+id = "link-signature-drift"
+title = "definition of flatness_mm takes a non-const reference: undefined reference"
+category = "link"
+presets = ["host-debug"]
+difficulty = "medium"
+
+[[break]]
+file = "native/src/tools/measure.cpp"
+find = '''double flatness_mm(const sdk::Profile& profile) {'''
+replace = '''double flatness_mm(sdk::Profile& profile) {'''

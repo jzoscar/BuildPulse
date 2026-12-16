@@ -1,0 +1,10 @@
+id = "compile-enum-class-conversion"
+title = "enum class passed where an integer is expected"
+category = "compile"
+presets = ["host-debug"]
+difficulty = "medium"
+
+[[break]]
+file = "native/src/sdk/message.cpp"
+find = '''w.put_u16(static_cast<std::uint16_t>(message.type));'''
+replace = '''w.put_u16(message.type);'''

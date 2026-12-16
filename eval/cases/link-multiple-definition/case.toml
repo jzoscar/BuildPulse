@@ -1,0 +1,12 @@
+id = "link-multiple-definition"
+title = "non-inline function defined in a header: multiple definition"
+category = "link"
+presets = ["host-debug"]
+difficulty = "medium"
+
+[[break]]
+file = "native/include/pulse/sdk/profile.hpp"
+find = '''std::vector<std::uint8_t> serialize(const Profile& profile);'''
+replace = '''std::vector<std::uint8_t> serialize(const Profile& profile);
+
+double counts_to_mm(std::int16_t counts, double resolution_mm) { return counts * resolution_mm; }'''

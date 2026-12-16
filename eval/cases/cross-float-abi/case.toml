@@ -1,0 +1,13 @@
+id = "cross-float-abi"
+title = "arm7 toolchain flags switched to softfp: VFP register argument link errors"
+category = "cross"
+presets = ["linux-arm7"]
+difficulty = "hard"
+notes = "The fix is in the toolchain file, not in the code."
+
+[[break]]
+file = "toolchains/arm-linux-gnueabihf.cmake"
+find = '''set(CMAKE_C_FLAGS_INIT "-march=armv7-a -mfpu=neon -mfloat-abi=hard")
+set(CMAKE_CXX_FLAGS_INIT "-march=armv7-a -mfpu=neon -mfloat-abi=hard")'''
+replace = '''set(CMAKE_C_FLAGS_INIT "-march=armv7-a -mfpu=neon -mfloat-abi=softfp")
+set(CMAKE_CXX_FLAGS_INIT "-march=armv7-a -mfpu=neon -mfloat-abi=softfp")'''

@@ -12,7 +12,7 @@ is set as the compiler launcher and its hit rate is recorded.
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from buildpulse import cache, container
@@ -33,6 +33,7 @@ class BuildOptions:
     deps: str = "auto"  # auto | conan | none
     caches: cache.CacheSettings | None = None
     in_docker: bool = False
+    defines: list[str] = field(default_factory=list)  # extra -D cache variables for configure
 
     @property
     def label(self) -> str:
@@ -53,6 +54,9 @@ class BuildOptions:
         if self.preset:
             return preset_build_type(self.project_dir, self.preset) or "Release"
         return self.build_type
+
+
+JUNIT_REPORT = "test-results/ctest-junit.xml"
 
 
 def _preset_lookup(project_dir: Path, preset: str, get) -> str | None:
@@ -129,6 +133,7 @@ def plan(opts: BuildOptions) -> list[tuple[str, list[str]]]:
         launcher = tool or ""
         configure += [f"-DCMAKE_C_COMPILER_LAUNCHER={launcher}",
                       f"-DCMAKE_CXX_COMPILER_LAUNCHER={launcher}"]
+    configure += [f"-D{d}" for d in opts.defines]
     if opts.clean:
         configure.append("--fresh")
         build.append("--clean-first")
@@ -140,6 +145,12 @@ def plan(opts: BuildOptions) -> list[tuple[str, list[str]]]:
     if tool:
         stages.append(("cache-stats", [tool, "--show-stats"]))
     if opts.run_tests:
+        # JUnit XML next to the build tree (relative paths are taken from ctest's test dir):
+        # Bitbucket Pipelines and most CI servers pick up any `test-results/*.xml` and show
+        # which gtest case failed, without anyone reading the log.
+        # A test stage that finds no tests is a failure, not a pass: turning tests off must
+        # never make a build green.
+        test += ["--no-tests=error", "--output-junit", JUNIT_REPORT]
         stages.append(("test", test))
     return stages
 
@@ -188,4 +199,5 @@ def run(
         cache=opts.caches.describe() if opts.caches else None,
         compiler_cache_stats=cache_stats,
         clean=opts.clean,
+        defines=opts.defines,
     )

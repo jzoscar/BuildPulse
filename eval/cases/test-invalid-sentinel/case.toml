@@ -1,0 +1,10 @@
+id = "test-invalid-sentinel"
+title = "invalid points detected by z == 0 instead of kInvalidRange"
+category = "test"
+presets = ["host-debug"]
+difficulty = "medium"
+
+[[break]]
+file = "native/src/sdk/profile.cpp"
+find = '''        if (profile.z[i] == kInvalidRange) {'''
+replace = '''        if (profile.z[i] == 0) {'''

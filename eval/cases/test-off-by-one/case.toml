@@ -1,0 +1,10 @@
+id = "test-off-by-one"
+title = "measure_step skips the first point right of the edge"
+category = "test"
+presets = ["host-debug"]
+difficulty = "medium"
+
+[[break]]
+file = "native/src/tools/measure.cpp"
+find = '''    for (std::size_t i = edge; i < points.size(); ++i) {'''
+replace = '''    for (std::size_t i = edge + 1; i < points.size(); ++i) {'''

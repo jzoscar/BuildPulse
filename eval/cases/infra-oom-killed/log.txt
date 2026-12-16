@@ -1,0 +1,12 @@
+==> [build] cmake --build --preset linux-arm64  (cwd: /workspace/native)
+[1/31] Building CXX object CMakeFiles/pulse_core.dir/src/core/status.cpp.o
+[2/31] Building CXX object CMakeFiles/pulse_core.dir/src/core/buffer.cpp.o
+[3/31] Building CXX object _deps/googletest-build/googletest/CMakeFiles/gtest.dir/src/gtest-all.cc.o
+[4/31] Building CXX object _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/src/gmock-all.cc.o
+FAILED: _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/src/gmock-all.cc.o
+aarch64-linux-gnu-g++ --sysroot=/opt/sysroot/aarch64-linux-gnu -O3 -DNDEBUG -c /workspace/native/build/linux-arm64/_deps/googletest-src/googlemock/src/gmock-all.cc
+aarch64-linux-gnu-g++: fatal error: Killed signal terminated program cc1plus
+compilation terminated.
+ninja: build stopped: subcommand failed.
+<== [build] exit 1 in 94.12s
+[ 1342.871203] Out of memory: Killed process 48211 (cc1plus) total-vm:2861440kB, anon-rss:1903112kB

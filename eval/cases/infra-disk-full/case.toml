@@ -1,0 +1,5 @@
+id = "infra-disk-full"
+title = "runner disk full during compilation"
+category = "infra"
+presets = ["host-debug"]
+difficulty = "medium"

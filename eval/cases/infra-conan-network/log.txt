@@ -1,0 +1,19 @@
+==> [conan-profile] conan profile detect --exist-ok
+<== [conan-profile] exit 0 in 0.81s
+
+==> [conan] conan install /workspace/native --output-folder=/workspace/native/build/conan/host-release --build=missing -s build_type=Release
+======== Input profiles ========
+Profile host:
+[settings]
+arch=x86_64
+build_type=Release
+compiler=gcc
+compiler.version=12
+
+======== Computing dependency graph ========
+gtest/1.15.0: Not found in local cache, looking into remotes...
+gtest/1.15.0: Checking remote: conancenter
+WARN: network: Connection to remote 'conancenter' failed, retrying (1/2) in 5s
+WARN: network: Connection to remote 'conancenter' failed, retrying (2/2) in 5s
+ERROR: Package 'gtest/1.15.0' not resolved: Error while retrieving package: HTTPSConnectionPool(host='center2.conan.io', port=443): Max retries exceeded with url: /v2/conans/gtest/1.15.0/_/_/revisions/latest (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f3c2a1b9e50>: Failed to establish a new connection: [Errno 101] Network is unreachable'))
+<== [conan] exit 1 in 23.40s

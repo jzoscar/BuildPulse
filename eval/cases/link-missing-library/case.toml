@@ -1,0 +1,10 @@
+id = "link-missing-library"
+title = "pulse_tools links pulse_core instead of pulse_sdk"
+category = "link"
+presets = ["host-debug"]
+difficulty = "medium"
+
+[[break]]
+file = "native/CMakeLists.txt"
+find = '''target_link_libraries(pulse_tools PUBLIC pulse_sdk)'''
+replace = '''target_link_libraries(pulse_tools PUBLIC pulse_core)'''

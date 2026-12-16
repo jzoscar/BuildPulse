@@ -1,0 +1,12 @@
+id = "warning-sign-compare"
+title = "int loop index against size() under -Werror (as in the LMI assessment log)"
+category = "warning"
+presets = ["host-debug"]
+difficulty = "easy"
+
+[[break]]
+file = "native/src/sdk/profile.cpp"
+find = '''    for (std::size_t i = 0; i < profile.x.size(); ++i) {
+        w.put_i16(profile.x[i]);'''
+replace = '''    for (int i = 0; i < profile.x.size(); ++i) {
+        w.put_i16(profile.x[i]);'''

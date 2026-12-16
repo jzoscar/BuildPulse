@@ -1,0 +1,13 @@
+id = "warning-missing-return"
+title = "a non-void function falls off its end (-Wreturn-type)"
+category = "warning"
+presets = ["host-debug"]
+difficulty = "medium"
+
+[[break]]
+file = "native/src/sdk/profile.cpp"
+find = '''    stats.mean_z_mm = sum / static_cast<double>(points.size());
+    return stats;
+'''
+replace = '''    stats.mean_z_mm = sum / static_cast<double>(points.size());
+'''

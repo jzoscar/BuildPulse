@@ -1,0 +1,18 @@
+id = "cross-x86-intrinsic"
+title = "x86 SSE prefetch intrinsic used unconditionally: breaks the arm64 build"
+category = "cross"
+presets = ["host-debug", "linux-arm64-local"]
+difficulty = "hard"
+notes = "Green on x64: only the cross build shows it."
+
+[[break]]
+file = "native/src/core/checksum.cpp"
+find = '''#if defined(_MSC_VER) && (defined(_M_X64) || defined(_M_IX86))
+#include <xmmintrin.h>  // _mm_prefetch
+#endif'''
+replace = '''#include <xmmintrin.h>  // _mm_prefetch'''
+
+[[break]]
+file = "native/src/core/checksum.cpp"
+find = '''    __builtin_prefetch(address);'''
+replace = '''    _mm_prefetch(reinterpret_cast<const char*>(address), _MM_HINT_T0);'''

@@ -1,0 +1,16 @@
+# C/C++ sources keep LF on every platform: `buildpulse codecheck` rejects CRLF, and a Windows
+# checkout with core.autocrlf=true would otherwise convert them.
+*.c   text eol=lf
+*.cc  text eol=lf
+*.cpp text eol=lf
+*.cxx text eol=lf
+*.h   text eol=lf
+*.hh  text eol=lf
+*.hpp text eol=lf
+*.hxx text eol=lf
+# CMake files, toolchain files and the eval cases (whose find/replace text spans lines) too.
+CMakeLists.txt     text eol=lf
+*.cmake            text eol=lf
+CMakePresets.json  text eol=lf
+toolchains/conan/* text eol=lf
+eval/**            text eol=lf

@@ -1,0 +1,5 @@
+==> [lease] labforge rig checkout --pool sensor-arm64 --holder bitbucket/pulse/pipelines/1842 --output env --wait 300
+waiting for a free device in pool sensor-arm64 (0 of 3 ready: sim-sensor-01 leased, sim-sensor-02 quarantined (overheat), sim-sensor-03 down)
+labforge: no device available in pool sensor-arm64 after 300s
+<== [lease] exit 2 in 300.21s
+device-test: infrastructure failure: could not lease a device (the code was not tested)

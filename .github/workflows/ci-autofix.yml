@@ -2,8 +2,14 @@ name: ci-autofix
 
 # When a build workflow fails, run Claude Code with the ci-triage skill
 # (.claude/skills/ci-triage): triage the run, and if the fix is within reach,
-# open a fix PR against the failing branch and watch its checks. A human
-# reviews and merges; this workflow never merges.
+# open a fix PR against the failing branch and watch its checks.
+#
+# How far it goes is set per failure category in autofix-policy.toml (L0 comment only,
+# L1 fix PR for review, L2 fix PR with auto-merge). The policy is enforced here, after the
+# agent, by plain shell: an L0 category's PR is turned back into a draft, and only an L2
+# category's PR gets auto-merge (which still waits for every required check). Before either,
+# `buildpulse guardrails` checks the PR's diff: edited or deleted tests, weakened warnings,
+# swallowed errors or changes outside the code keep it a draft at any level.
 #
 # Opt-in: does nothing until the repository has an ANTHROPIC_API_KEY secret.
 
@@ -59,9 +65,46 @@ jobs:
             run ${{ github.event.workflow_run.id }} (${{ github.event.workflow_run.html_url }})
             on branch "${{ github.event.workflow_run.head_branch }}" at ${{ github.event.workflow_run.head_sha }}.
 
-            Follow the ci-triage skill in .claude/skills/ci-triage/SKILL.md end to end.
-            Open a fix PR with base "${{ github.event.workflow_run.head_branch }}" if the fix is
-            within reach, otherwise open an issue with the triage bundle. Never merge.
+            Follow the ci-triage skill in .claude/skills/ci-triage/SKILL.md end to end, starting
+            with step 0 (autofix-policy.toml). Open a fix PR with base
+            "${{ github.event.workflow_run.head_branch }}" only if the category's level is L1 or
+            L2 and the fix is within reach; otherwise comment or open an issue with the triage
+            bundle. Never merge. Write .buildpulse/autofix.json as step 8 says.
           claude_args: >-
             --max-turns 60
             --allowedTools "Read,Edit,Write,Glob,Grep,Bash(gh:*),Bash(git:*),Bash(buildpulse:*),Bash(docker:*),Bash(pytest:*),Bash(ruff:*),Bash(cat:*),Bash(ls:*)"
+      - name: Enforce the autonomy policy
+        if: env.HAS_KEY == 'true' && always()
+        run: |
+          verdict=.buildpulse/autofix.json
+          if [ ! -f "$verdict" ]; then echo "::warning::agent wrote no $verdict"; exit 0; fi
+          category=$(jq -r '.category // "infra"' "$verdict")
+          pr=$(jq -r '.pr // ""' "$verdict")
+          # The policy comes from the default branch, so a branch cannot raise its own level.
+          git show "origin/${{ github.event.repository.default_branch }}:autofix-policy.toml" > "$RUNNER_TEMP/policy.toml" 2>/dev/null \
+            || : > "$RUNNER_TEMP/policy.toml"   # no policy on the default branch: L0 everywhere
+          level=$(buildpulse policy level "$category" --file "$RUNNER_TEMP/policy.toml")
+          echo "category=$category level=$level pr=${pr:-none}" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ -n "$pr" ] || exit 0
+          gh pr edit "$pr" --add-label autofix --add-label "category:$category" --add-label "autofix:$level" || true
+          # Guardrails on the PR's own diff: a fix that edits tests, weakens warnings or swallows
+          # errors stays a draft for a person, whatever the level.
+          base=$(gh pr view "$pr" --json baseRefName -q .baseRefName)
+          head=$(gh pr view "$pr" --json headRefName -q .headRefName)
+          git fetch --no-tags origin "$base" "$head"
+          if ! buildpulse guardrails --base "origin/$base" --head "origin/$head" > "$RUNNER_TEMP/guardrails.txt"; then
+            gh pr ready "$pr" --undo || true
+            gh pr edit "$pr" --add-label autofix:blocked || true
+            { echo "BuildPulse guardrails blocked this fix (it stays a draft; auto-merge is off):"; echo; echo '```'; cat "$RUNNER_TEMP/guardrails.txt"; echo '```'; } > "$RUNNER_TEMP/blocked.md"
+            gh pr comment "$pr" --body-file "$RUNNER_TEMP/blocked.md"
+            cat "$RUNNER_TEMP/blocked.md" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          case "$level" in
+            L0)
+              gh pr ready "$pr" --undo || true
+              gh pr comment "$pr" --body "autofix-policy.toml has \`$category\` at L0 (suggest only): this PR stays a draft for a person to take over." ;;
+            L2)
+              gh pr merge "$pr" --auto --squash
+              gh pr comment "$pr" --body "\`$category\` is at L2 in autofix-policy.toml: auto-merge is on and waits for every required check. Revert and run \`buildpulse policy set $category L1 --reason ...\` if this fix was wrong." ;;
+          esac
