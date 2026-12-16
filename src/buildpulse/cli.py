@@ -194,6 +194,16 @@ def make_parser() -> argparse.ArgumentParser:
     p_ec.add_argument("b", type=Path)
     p_ec.set_defaults(func=_run_eval_compare)
 
+    p_gr = sub.add_parser(
+        "guardrails",
+        help="check a fix's diff: no edited tests, weakened warnings, swallowed errors, ...",
+    )
+    p_gr.add_argument("--base", required=True, help="branch or commit the fix is compared with")
+    p_gr.add_argument("--head", default="HEAD")
+    p_gr.add_argument("-C", dest="repo", type=Path, default=Path("."))
+    p_gr.add_argument("--json", action="store_true")
+    p_gr.set_defaults(func=_run_guardrails)
+
     p_pol = sub.add_parser(
         "policy",
         help="autonomy of the build-fix agent per failure category (L0 suggest, L1 PR, L2 auto)",
@@ -491,6 +501,27 @@ def _run_eval_compare(args: argparse.Namespace) -> int:
 
     print(report.compare(json.loads(args.a.read_text()), json.loads(args.b.read_text())))
     return 0
+
+
+def _run_guardrails(args: argparse.Namespace) -> int:
+    import subprocess
+    from dataclasses import asdict
+
+    from buildpulse.evaluation import guardrails
+
+    try:
+        found = guardrails.check_git(args.repo, args.base, args.head)
+    except subprocess.CalledProcessError as err:
+        print(f"buildpulse guardrails: git failed: {err.stderr.strip()}", file=sys.stderr)
+        return 2
+    if args.json:
+        print(json.dumps([asdict(v) for v in found], indent=2))
+    else:
+        for v in found:
+            print(f"{v.rule:20} {v.detail}")
+        print(f"{len(found)} guardrail violation(s) in {args.base}...{args.head}"
+              if found else f"guardrails: clean ({args.base}...{args.head})", file=sys.stderr)
+    return 1 if found else 0
 
 
 def _run_policy_show(args: argparse.Namespace) -> int:

@@ -116,6 +116,18 @@ buildpulse build --clean
 
 If buildpulse itself changed: `pytest -q && ruff check src tests`.
 
+Check your own diff against the guardrails the workflow will run after you:
+
+```bash
+buildpulse guardrails --base origin/<failing-branch>
+```
+
+It fails on: changed or deleted tests under `native/tests/` (a new test file is fine),
+`DISABLED_` / `GTEST_SKIP`, `-Wno-*` / `-w` / `#pragma ... ignored`, removed `-Werror`/`-Wall`,
+tests switched off, `|| true` / `set +e`, and files outside `native/`, `toolchains/` and the
+patterns file. A violation keeps your PR a draft and turns auto-merge off at any level: fix the
+code instead.
+
 ## 7. Open the PR and validate the branch build
 
 ```bash

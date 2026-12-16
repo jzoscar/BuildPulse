@@ -7,7 +7,9 @@ name: ci-autofix
 # How far it goes is set per failure category in autofix-policy.toml (L0 comment only,
 # L1 fix PR for review, L2 fix PR with auto-merge). The policy is enforced here, after the
 # agent, by plain shell: an L0 category's PR is turned back into a draft, and only an L2
-# category's PR gets auto-merge (which still waits for every required check).
+# category's PR gets auto-merge (which still waits for every required check). Before either,
+# `buildpulse guardrails` checks the PR's diff: edited or deleted tests, weakened warnings,
+# swallowed errors or changes outside the code keep it a draft at any level.
 #
 # Opt-in: does nothing until the repository has an ANTHROPIC_API_KEY secret.
 
@@ -85,6 +87,19 @@ jobs:
           echo "category=$category level=$level pr=${pr:-none}" | tee -a "$GITHUB_STEP_SUMMARY"
           [ -n "$pr" ] || exit 0
           gh pr edit "$pr" --add-label autofix --add-label "category:$category" --add-label "autofix:$level" || true
+          # Guardrails on the PR's own diff: a fix that edits tests, weakens warnings or swallows
+          # errors stays a draft for a person, whatever the level.
+          base=$(gh pr view "$pr" --json baseRefName -q .baseRefName)
+          head=$(gh pr view "$pr" --json headRefName -q .headRefName)
+          git fetch --no-tags origin "$base" "$head"
+          if ! buildpulse guardrails --base "origin/$base" --head "origin/$head" > "$RUNNER_TEMP/guardrails.txt"; then
+            gh pr ready "$pr" --undo || true
+            gh pr edit "$pr" --add-label autofix:blocked || true
+            { echo "BuildPulse guardrails blocked this fix (it stays a draft; auto-merge is off):"; echo; echo '```'; cat "$RUNNER_TEMP/guardrails.txt"; echo '```'; } > "$RUNNER_TEMP/blocked.md"
+            gh pr comment "$pr" --body-file "$RUNNER_TEMP/blocked.md"
+            cat "$RUNNER_TEMP/blocked.md" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           case "$level" in
             L0)
               gh pr ready "$pr" --undo || true
