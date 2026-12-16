@@ -139,7 +139,8 @@ def load_patterns(path: Path) -> list[Pattern]:
             continue
         if not in_patterns or not line.startswith("|") or set(line) <= set("|- :"):
             continue
-        cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+        cells = [c.strip().replace("\\|", "|")
+                 for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
         if len(cells) >= 4 and cells[0].lower() != "symptom":
             rows.append(Pattern(*cells[:4]))
     return rows
@@ -154,17 +155,41 @@ def _tokens(text: str) -> set[str]:
     return {w.lower().strip(".`'") for w in _WORD.findall(text)} - _STOP
 
 
+_QUOTED = re.compile(r"[‘'`\"]([^’'`\"]{2,240})[’'`\"]")
+_HEADER = re.compile(r"\b[\w/]+\.(?:h|hpp|hh)\b")
+_FLAG = re.compile(r"-W[\w=-]+")
+
+
+def key_terms(symptom: str) -> set[str]:
+    """What identifies a diagnostic: quoted names, headers, -W flags (lower case). The file the
+    error is in, the line number and the wording around them are left out, so the same mistake
+    in another file still counts as known."""
+    head = symptom.split(":", 1)[0].strip().lower() if ":" in symptom else ""
+    terms = {q.strip().lower() for q in _QUOTED.findall(symptom)}
+    terms |= {h.lower().rsplit("/", 1)[-1] for h in _HEADER.findall(symptom)}
+    terms |= {f.lower().rstrip("=") for f in _FLAG.findall(symptom)}
+    return {t for t in terms if t and t != head}
+
+
 def rank_patterns(patterns: list[Pattern], excerpt: str, top: int = 3) -> list[Pattern]:
-    """Patterns whose symptom/where words overlap the excerpt most (simple, explainable recall)."""
+    """Patterns that best explain the excerpt (simple, explainable recall). Score: the larger of
+    (a) the share of the pattern's symptom/where words found in the excerpt and (b) the share of
+    the excerpt's key terms (quoted names, headers, -W flags) that the pattern's symptom names."""
     words = _tokens(excerpt)
+    terms = set()
+    for line in excerpt.splitlines():
+        if _FATAL.search(line):
+            terms |= key_terms(line.split(": ", 1)[-1] if line.startswith("/") else line)
     scored = []
     for p in patterns:
         key = _tokens(p.symptom) | _tokens(p.where)
         if not key:
             continue
-        overlap = len(key & words)
-        if overlap:
-            scored.append(Pattern(p.symptom, p.where, p.root_cause, p.fix, overlap / len(key)))
+        overlap = len(key & words) / len(key)
+        named = len(terms & key_terms(p.symptom.replace("\\|", "|"))) / len(terms) if terms else 0.0
+        score = max(overlap, named)
+        if score:
+            scored.append(Pattern(p.symptom, p.where, p.root_cause, p.fix, round(score, 3)))
     scored.sort(key=lambda p: p.score, reverse=True)
     return scored[:top]
 

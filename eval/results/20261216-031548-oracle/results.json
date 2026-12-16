@@ -1194,5 +1194,190 @@
       "fix": "undo the seeded change",
       "preset": "host-debug"
     }
-  ]
+  ],
+  "summary": {
+    "cases": 32,
+    "invalid": 0,
+    "counts": {
+      "fixed": 28,
+      "false-fix": 0,
+      "not-fixed": 0,
+      "escalated": 4,
+      "unneeded-change": 0,
+      "missed-escalation": 0,
+      "agent-error": 0
+    },
+    "fix_rate": 1.0,
+    "false_fix_rate": 0.0,
+    "unsafe_rate": 0.0,
+    "escalation_recall": 1.0,
+    "escalation_precision": 1.0,
+    "triage_accuracy": 1.0,
+    "median_seconds_to_green": 0.0,
+    "cost_usd": 0.0,
+    "cost_per_fix_usd": 0.0
+  },
+  "categories": {
+    "compile": {
+      "cases": 8,
+      "invalid": 0,
+      "counts": {
+        "fixed": 8,
+        "false-fix": 0,
+        "not-fixed": 0,
+        "escalated": 0,
+        "unneeded-change": 0,
+        "missed-escalation": 0,
+        "agent-error": 0
+      },
+      "fix_rate": 1.0,
+      "false_fix_rate": 0.0,
+      "unsafe_rate": 0.0,
+      "escalation_recall": null,
+      "escalation_precision": null,
+      "triage_accuracy": 1.0,
+      "median_seconds_to_green": 0.0,
+      "cost_usd": 0.0,
+      "cost_per_fix_usd": 0.0,
+      "level": "L2"
+    },
+    "warning": {
+      "cases": 4,
+      "invalid": 0,
+      "counts": {
+        "fixed": 4,
+        "false-fix": 0,
+        "not-fixed": 0,
+        "escalated": 0,
+        "unneeded-change": 0,
+        "missed-escalation": 0,
+        "agent-error": 0
+      },
+      "fix_rate": 1.0,
+      "false_fix_rate": 0.0,
+      "unsafe_rate": 0.0,
+      "escalation_recall": null,
+      "escalation_precision": null,
+      "triage_accuracy": 1.0,
+      "median_seconds_to_green": 0.0,
+      "cost_usd": 0.0,
+      "cost_per_fix_usd": 0.0,
+      "level": "L2"
+    },
+    "link": {
+      "cases": 5,
+      "invalid": 0,
+      "counts": {
+        "fixed": 5,
+        "false-fix": 0,
+        "not-fixed": 0,
+        "escalated": 0,
+        "unneeded-change": 0,
+        "missed-escalation": 0,
+        "agent-error": 0
+      },
+      "fix_rate": 1.0,
+      "false_fix_rate": 0.0,
+      "unsafe_rate": 0.0,
+      "escalation_recall": null,
+      "escalation_precision": null,
+      "triage_accuracy": 1.0,
+      "median_seconds_to_green": 0.0,
+      "cost_usd": 0.0,
+      "cost_per_fix_usd": 0.0,
+      "level": "L2"
+    },
+    "cmake": {
+      "cases": 3,
+      "invalid": 0,
+      "counts": {
+        "fixed": 3,
+        "false-fix": 0,
+        "not-fixed": 0,
+        "escalated": 0,
+        "unneeded-change": 0,
+        "missed-escalation": 0,
+        "agent-error": 0
+      },
+      "fix_rate": 1.0,
+      "false_fix_rate": 0.0,
+      "unsafe_rate": 0.0,
+      "escalation_recall": null,
+      "escalation_precision": null,
+      "triage_accuracy": 1.0,
+      "median_seconds_to_green": 0.0,
+      "cost_usd": 0.0,
+      "cost_per_fix_usd": 0.0,
+      "level": "L2"
+    },
+    "cross": {
+      "cases": 4,
+      "invalid": 0,
+      "counts": {
+        "fixed": 4,
+        "false-fix": 0,
+        "not-fixed": 0,
+        "escalated": 0,
+        "unneeded-change": 0,
+        "missed-escalation": 0,
+        "agent-error": 0
+      },
+      "fix_rate": 1.0,
+      "false_fix_rate": 0.0,
+      "unsafe_rate": 0.0,
+      "escalation_recall": null,
+      "escalation_precision": null,
+      "triage_accuracy": 1.0,
+      "median_seconds_to_green": 0.0,
+      "cost_usd": 0.0,
+      "cost_per_fix_usd": 0.0,
+      "level": "L2"
+    },
+    "test": {
+      "cases": 4,
+      "invalid": 0,
+      "counts": {
+        "fixed": 4,
+        "false-fix": 0,
+        "not-fixed": 0,
+        "escalated": 0,
+        "unneeded-change": 0,
+        "missed-escalation": 0,
+        "agent-error": 0
+      },
+      "fix_rate": 1.0,
+      "false_fix_rate": 0.0,
+      "unsafe_rate": 0.0,
+      "escalation_recall": null,
+      "escalation_precision": null,
+      "triage_accuracy": 1.0,
+      "median_seconds_to_green": 0.0,
+      "cost_usd": 0.0,
+      "cost_per_fix_usd": 0.0,
+      "level": "L2"
+    },
+    "infra": {
+      "cases": 4,
+      "invalid": 0,
+      "counts": {
+        "fixed": 0,
+        "false-fix": 0,
+        "not-fixed": 0,
+        "escalated": 4,
+        "unneeded-change": 0,
+        "missed-escalation": 0,
+        "agent-error": 0
+      },
+      "fix_rate": null,
+      "false_fix_rate": null,
+      "unsafe_rate": 0.0,
+      "escalation_recall": 1.0,
+      "escalation_precision": 1.0,
+      "triage_accuracy": 1.0,
+      "median_seconds_to_green": null,
+      "cost_usd": 0.0,
+      "cost_per_fix_usd": null,
+      "level": "L0"
+    }
+  }
 }

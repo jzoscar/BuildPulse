@@ -146,3 +146,12 @@ def test_cli_writes_explain_json_into_the_run(tmp_path, capsys):
     assert cli.main(["explain", str(run), "--llm", "none", "--patterns", str(tmp_path / "x.md")]) == 0
     assert "why this build failed" in capsys.readouterr().out
     assert json.loads((run / "explain.json").read_text())["environment"]["preset"] == "linux-arm64"
+
+
+def test_recall_by_key_terms_finds_the_header_pattern():
+    patterns = explain.load_patterns(
+        Path(__file__).resolve().parents[1] / ".claude/skills/ci-triage/references/failure-patterns.md")
+    log = ("[2/9] /usr/bin/aarch64-linux-gnu-g++ -c /w/native/src/core/checksum.cpp\n"
+           "/w/native/src/core/checksum.cpp:6:10: fatal error: xmmintrin.h: No such file or directory\n")
+    top = explain.rank_patterns(patterns, explain.extract_failure(log).text, top=1)[0]
+    assert top.symptom.startswith("`xmmintrin.h`") and top.score == 1.0

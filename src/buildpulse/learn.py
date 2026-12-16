@@ -18,7 +18,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from buildpulse.commands.explain import Pattern, load_patterns, rank_patterns
+from buildpulse.commands.explain import Pattern, key_terms, load_patterns, rank_patterns
 
 DEFAULT_PATTERNS = Path(".claude/skills/ci-triage/references/failure-patterns.md")
 DUPLICATE_SCORE = 0.5
@@ -26,10 +26,7 @@ DUPLICATE_SCORE = 0.5
 _PATH_COLON = re.compile(r"(?:[\w./\\-]+/)?([\w.-]+\.(?:c|cc|cpp|cxx|h|hpp|cmake|txt)):\d+(?::\d+)?")
 _HEX = re.compile(r"\b0x[0-9a-fA-F]+\b")
 _TOOL_PATH = re.compile(r"^\S*/(ld|collect2|ld\.\w+)(?=:)")
-_QUOTED = re.compile(r"[‘'`\"]([^’'`\"]{2,240})[’'`\"]")
-_HEADER = re.compile(r"\b[\w/]+\.(?:h|hpp|hh)\b")
 _CMAKE_PROBE = re.compile(r"cmTC_\w+")
-_FLAG = re.compile(r"-W[\w=-]+")
 
 
 @dataclass
@@ -51,17 +48,6 @@ def normalise_symptom(fatal: str) -> str:
     text = _HEX.sub("0x…", text)
     text = _CMAKE_PROBE.sub("cmTC_*", text)
     return " ".join(text.split())[:400]
-
-
-def key_terms(symptom: str) -> set[str]:
-    """What identifies a diagnostic: quoted names, headers, -W flags (lower case). The file the
-    error is in, the line number and the wording around them are left out, so the same mistake
-    in another file still counts as known."""
-    head = symptom.split(":", 1)[0].strip().lower() if ":" in symptom else ""
-    terms = {q.strip().lower() for q in _QUOTED.findall(symptom)}
-    terms |= {h.lower().rsplit("/", 1)[-1] for h in _HEADER.findall(symptom)}
-    terms |= {f.lower().rstrip("=") for f in _FLAG.findall(symptom)}
-    return {t for t in terms if t and t != head}
 
 
 def find_duplicate(patterns: list[Pattern], candidate: Pattern,

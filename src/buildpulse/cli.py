@@ -466,6 +466,9 @@ def _run_eval_run(args: argparse.Namespace) -> int:
         defines=args.defines, keep=args.keep)
     results = runner.run(selected, agent, opts,
                          progress=lambda msg: print(msg, file=sys.stderr, flush=True))
+    # Scores travel with the cases, so dashboards (LabForge /autofix) need not recompute them.
+    results["summary"] = report.summarize(results["cases"])
+    results["categories"] = report.by_category(results["cases"])
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "results.json").write_text(json.dumps(results, indent=2) + "\n")
     text = report.render(results)

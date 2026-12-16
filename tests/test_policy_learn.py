@@ -147,7 +147,8 @@ def test_new_lesson_goes_at_the_end_of_the_patterns_table(tmp_path):
     assert learn.add(path, cand).added
     rows = load_patterns(path)
     assert [r.symptom for r in rows][-1] == cand.symptom
-    assert rows[-1].root_cause == "a \\| path returns nothing"
+    assert rows[-1].root_cause == "a | path returns nothing"
+    assert "a \\| path returns nothing" in path.read_text()
     assert "## Later section" in path.read_text()
     # adding it again is a no-op
     assert not learn.add(path, cand).added
