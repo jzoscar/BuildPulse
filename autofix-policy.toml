@@ -1,0 +1,20 @@
+# Autonomy of the build-fix agent per failure category (see src/buildpulse/policy.py).
+#   L0 = comment with the root cause, L1 = open a fix PR for review,
+#   L2 = open a fix PR with auto-merge (merges only when every required check is green).
+# Earned on the benchmark: `buildpulse policy update --from eval/results/<run>/results.json`.
+# Demote by hand: `buildpulse policy set <category> L0 --reason "reverted #123"`.
+
+source = "initial: human-reviewed fix PRs until the first scored Claude run"
+updated = "2026-12-16"
+
+[levels]
+compile = "L1"
+warning = "L1"
+link = "L1"
+cmake = "L1"
+cross = "L1"
+test = "L1"
+infra = "L0"
+
+[notes]
+infra = "always L0: runner, network, disk and lab failures are escalated, never patched"

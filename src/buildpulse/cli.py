@@ -194,6 +194,45 @@ def make_parser() -> argparse.ArgumentParser:
     p_ec.add_argument("b", type=Path)
     p_ec.set_defaults(func=_run_eval_compare)
 
+    p_pol = sub.add_parser(
+        "policy",
+        help="autonomy of the build-fix agent per failure category (L0 suggest, L1 PR, L2 auto)",
+    )
+    pol_sub = p_pol.add_subparsers(dest="policy_command", required=True)
+    p_pf = argparse.ArgumentParser(add_help=False)
+    p_pf.add_argument("--file", type=Path, default=Path("autofix-policy.toml"))
+    p_ps = pol_sub.add_parser("show", parents=[p_pf], help="print the levels")
+    p_ps.set_defaults(func=_run_policy_show)
+    p_pl = pol_sub.add_parser("level", parents=[p_pf],
+                              help="print the level for a category (benchmark or triage name)")
+    p_pl.add_argument("category")
+    p_pl.set_defaults(func=_run_policy_level)
+    p_pu = pol_sub.add_parser("update", parents=[p_pf],
+                              help="recompute the levels from a scored benchmark run")
+    p_pu.add_argument("--from", dest="results", type=Path, required=True)
+    p_pu.add_argument("--write", action="store_true", help="write the file (default: print)")
+    p_pu.set_defaults(func=_run_policy_update)
+    p_pset = pol_sub.add_parser("set", parents=[p_pf], help="set one category by hand")
+    p_pset.add_argument("category")
+    p_pset.add_argument("level", choices=["L0", "L1", "L2"])
+    p_pset.add_argument("--reason", required=True)
+    p_pset.set_defaults(func=_run_policy_set)
+
+    p_learn = sub.add_parser(
+        "learn",
+        help="add a verified fix to failure-patterns.md (skips duplicates of known patterns)",
+    )
+    p_learn.add_argument("--patterns", type=Path,
+                         default=Path(".claude/skills/ci-triage/references/failure-patterns.md"))
+    p_learn.add_argument("--from", dest="results", type=Path,
+                         help="results.json of a benchmark run: learn from its verified fixes")
+    p_learn.add_argument("--symptom", help="the key diagnostic (with --where, --root-cause, --fix)")
+    p_learn.add_argument("--where", help="toolchain / preset / arch")
+    p_learn.add_argument("--root-cause", dest="root_cause")
+    p_learn.add_argument("--fix")
+    p_learn.add_argument("--dry-run", action="store_true", help="show what would be added")
+    p_learn.set_defaults(func=_run_learn)
+
     return parser
 
 
@@ -448,6 +487,86 @@ def _run_eval_compare(args: argparse.Namespace) -> int:
     from buildpulse.evaluation import report
 
     print(report.compare(json.loads(args.a.read_text()), json.loads(args.b.read_text())))
+    return 0
+
+
+def _run_policy_show(args: argparse.Namespace) -> int:
+    from buildpulse import policy
+    from buildpulse.evaluation.cases import CATEGORIES
+
+    pol = policy.load(args.file)
+    print(f"{args.file}: {pol.source or 'no benchmark source'}"
+          + (f", updated {pol.updated}" if pol.updated else ""))
+    for cat in CATEGORIES:
+        note = pol.notes.get(cat, "")
+        print(f"  {cat:8} {pol.level(cat)}  {note}")
+    return 0
+
+
+def _run_policy_level(args: argparse.Namespace) -> int:
+    from buildpulse import policy
+
+    print(policy.load(args.file).level(args.category))
+    return 0
+
+
+def _run_policy_update(args: argparse.Namespace) -> int:
+    from buildpulse import policy
+
+    old = policy.load(args.file)
+    try:
+        new = policy.from_results(json.loads(args.results.read_text()), args.results.as_posix())
+    except ValueError as err:
+        print(f"buildpulse policy: {err}", file=sys.stderr)
+        return 2
+    text = policy.dump(new)
+    if args.write:
+        args.file.write_text(text)
+        from buildpulse.evaluation.cases import CATEGORIES
+        for cat in CATEGORIES:
+            if old.level(cat) != new.level(cat):
+                print(f"{cat}: {old.level(cat)} -> {new.level(cat)}", file=sys.stderr)
+    else:
+        print(text, end="")
+    return 0
+
+
+def _run_policy_set(args: argparse.Namespace) -> int:
+    from buildpulse import policy
+
+    try:
+        pol = policy.set_level(policy.load(args.file), args.category, args.level, args.reason)
+    except ValueError as err:
+        print(f"buildpulse policy: {err}", file=sys.stderr)
+        return 2
+    args.file.write_text(policy.dump(pol))
+    print(f"{args.category} = {pol.level(args.category)}")
+    return 0
+
+
+def _run_learn(args: argparse.Namespace) -> int:
+    from buildpulse import learn
+    from buildpulse.commands.explain import Pattern
+
+    if args.results:
+        candidates = learn.from_results(json.loads(args.results.read_text()))
+    elif args.symptom and args.where and args.root_cause and args.fix:
+        candidates = [Pattern(args.symptom, args.where, args.root_cause, args.fix)]
+    else:
+        print("buildpulse learn: give --from results.json, or all of --symptom --where "
+              "--root-cause --fix", file=sys.stderr)
+        return 2
+    added = 0
+    pending: list = []
+    for cand in candidates:
+        out = learn.add(args.patterns, cand, write=not args.dry_run, pending=pending)
+        if out.added:
+            added += 1
+            print(f"+ {cand.symptom[:90]}")
+        else:
+            print(f"= {cand.symptom[:90]}\n    already known: {out.duplicate_of.symptom[:80]}")
+    print(f"{added} new, {len(candidates) - added} already known"
+          + (" (dry run)" if args.dry_run else f" -> {args.patterns}"), file=sys.stderr)
     return 0
 
 

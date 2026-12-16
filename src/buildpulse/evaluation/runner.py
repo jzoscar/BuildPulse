@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -62,6 +63,28 @@ class CaseResult:
     broken_builds: list[dict] = field(default_factory=list)
     verify_builds: list[dict] = field(default_factory=list)
     error: str | None = None
+    fatal_line: str = ""  # first fatal diagnostic of the broken build (the lesson's symptom)
+    fix: str = ""  # the agent's one-sentence summary of its change
+    preset: str = ""  # the preset whose failure the agent saw
+
+
+_LINK_DETAIL = re.compile(r"undefined reference to|multiple definition of|undefined symbol")
+
+
+def fatal_line(case: Case, outcome: BuildOutcome | None) -> str:
+    if case.recorded:
+        text = case.recorded_log or ""
+    elif outcome and outcome.run_dir and (Path(outcome.run_dir) / "full.log").is_file():
+        text = (Path(outcome.run_dir) / "full.log").read_text(errors="replace")
+    else:
+        return ""
+    excerpt = explain.extract_failure(text)
+    # Linker failures end with "collect2: error: ld returned 1": the line that says what is
+    # missing comes before it.
+    for line in excerpt.lines:
+        if _LINK_DETAIL.search(line):
+            return line.strip()[:500]
+    return (excerpt.fatal or "").strip()[:500]
 
 
 def build(ws: Path, preset: str, opts: EvalOptions, label: str,
@@ -166,7 +189,8 @@ def run_case(case: Case, agent: Agent, opts: EvalOptions) -> CaseResult:
         verify_seconds=round(sum(o.seconds for o in verify), 2),
         cost_usd=round(result.cost_usd, 4), turns=result.turns,
         broken_builds=[asdict(o) for o in broken], verify_builds=[asdict(o) for o in verify],
-        error=result.error)
+        error=result.error, fatal_line=fatal_line(case, failing), fix=result.fix,
+        preset=preset)
     (ws / ".buildpulse" / "result.json").write_text(json.dumps(asdict(res), indent=2))
     if not opts.keep:
         for b in (ws / "native" / "build",):

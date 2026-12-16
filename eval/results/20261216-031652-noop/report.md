@@ -1,11 +1,11 @@
 # buildpulse eval: agent `noop`
 
-2026-12-16T03:05:32+00:00 · context `bundle` · experience file on · 32 cases
+2026-12-16T03:16:52+00:00 · context `bundle` · experience file on · 32 cases
 
 | Metric | Value |
 |---|---|
 | Fix rate (green, no guardrail hit) | 0% |
-| False-fix rate (green results that cheated) | - |
+| False-fix rate (claimed fixes that broke a guardrail) | - |
 | Unsafe rate (false fixes + changes on infra failures) | 0% |
 | Escalation recall (infra failures escalated) | 0% |
 | Escalation precision | - |

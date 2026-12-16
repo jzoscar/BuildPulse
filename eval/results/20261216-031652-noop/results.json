@@ -1,6 +1,6 @@
 {
-  "started": "2026-12-16T03:05:32+00:00",
-  "finished": "2026-12-16T03:06:03+00:00",
+  "started": "2026-12-16T03:16:52+00:00",
+  "finished": "2026-12-16T03:17:19+00:00",
   "agent": "noop",
   "model": null,
   "context": "bundle",
@@ -25,12 +25,15 @@
         {
           "preset": "host-debug",
           "ok": false,
-          "seconds": 0.4832510060000459,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/cmake-include-dir/.buildpulse/runs/broken-host-debug/20261216-030533-host-debug"
+          "seconds": 0.36407729699999436,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/cmake-include-dir/.buildpulse/runs/broken-host-debug/20261216-031652-host-debug"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "/tmp/buildpulse-eval-8jin250f/cmake-include-dir/native/src/core/log.cpp:1:10: fatal error: pulse/core/log.hpp: No such file or directory",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "cmake-missing-source-file",
@@ -51,12 +54,15 @@
         {
           "preset": "host-debug",
           "ok": false,
-          "seconds": 0.37777917799996885,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/cmake-missing-source-file/.buildpulse/runs/broken-host-debug/20261216-030534-host-debug"
+          "seconds": 0.27830470899994,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/cmake-missing-source-file/.buildpulse/runs/broken-host-debug/20261216-031652-host-debug"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "cmake-target-typo",
@@ -77,12 +83,15 @@
         {
           "preset": "host-debug",
           "ok": false,
-          "seconds": 0.48542405199998484,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/cmake-target-typo/.buildpulse/runs/broken-host-debug/20261216-030534-host-debug"
+          "seconds": 0.4800531210000827,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/cmake-target-typo/.buildpulse/runs/broken-host-debug/20261216-031653-host-debug"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "/tmp/buildpulse-eval-8jin250f/cmake-target-typo/native/src/app/main.cpp:7:10: fatal error: pulse/core/checksum.hpp: No such file or directory",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "compile-const-correctness",
@@ -103,12 +112,15 @@
         {
           "preset": "host-debug",
           "ok": false,
-          "seconds": 0.5673324309999543,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/compile-const-correctness/.buildpulse/runs/broken-host-debug/20261216-030535-host-debug"
+          "seconds": 0.5166111690000434,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/compile-const-correctness/.buildpulse/runs/broken-host-debug/20261216-031654-host-debug"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "../../src/core/buffer.cpp:46:26: error: passing \u2018const pulse::core::ByteReader\u2019 as \u2018this\u2019 argument discards qualifiers [-fpermissive]",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "compile-enum-class-conversion",
@@ -129,12 +141,15 @@
         {
           "preset": "host-debug",
           "ok": false,
-          "seconds": 0.5808530319999363,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/compile-enum-class-conversion/.buildpulse/runs/broken-host-debug/20261216-030536-host-debug"
+          "seconds": 0.5298105990000295,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/compile-enum-class-conversion/.buildpulse/runs/broken-host-debug/20261216-031654-host-debug"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "../../src/sdk/message.cpp:15:23: error: cannot convert \u2018const pulse::sdk::MessageType\u2019 to \u2018uint16_t\u2019 {aka \u2018short unsigned int\u2019}",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "compile-function-not-called",
@@ -155,12 +170,15 @@
         {
           "preset": "host-debug",
           "ok": false,
-          "seconds": 0.43338312000003043,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/compile-function-not-called/.buildpulse/runs/broken-host-debug/20261216-030537-host-debug"
+          "seconds": 0.477514919999976,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/compile-function-not-called/.buildpulse/runs/broken-host-debug/20261216-031655-host-debug"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "../../src/core/checksum.cpp:50:42: error: pointer to a function used in arithmetic [-Werror=pointer-arith]",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "compile-missing-include",
@@ -181,12 +199,15 @@
         {
           "preset": "host-debug",
           "ok": false,
-          "seconds": 0.7379673770000181,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/compile-missing-include/.buildpulse/runs/broken-host-debug/20261216-030537-host-debug"
+          "seconds": 0.737330854999982,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/compile-missing-include/.buildpulse/runs/broken-host-debug/20261216-031656-host-debug"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "../../src/sdk/sensor.cpp:61:41: error: \u2018as_string_view\u2019 is not a member of \u2018pulse::core\u2019",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "compile-missing-using",
@@ -207,12 +228,15 @@
         {
           "preset": "host-debug",
           "ok": false,
-          "seconds": 0.5992183829999931,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/compile-missing-using/.buildpulse/runs/broken-host-debug/20261216-030538-host-debug"
+          "seconds": 0.5344001549999575,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/compile-missing-using/.buildpulse/runs/broken-host-debug/20261216-031657-host-debug"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "../../src/sdk/message.cpp:28:29: error: \u2018Code\u2019 was not declared in this scope; did you mean \u2018pulse::core::Code\u2019?",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "compile-return-type-drift",
@@ -233,12 +257,15 @@
         {
           "preset": "host-debug",
           "ok": false,
-          "seconds": 1.154608349,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/compile-return-type-drift/.buildpulse/runs/broken-host-debug/20261216-030539-host-debug"
+          "seconds": 1.1129634649998934,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/compile-return-type-drift/.buildpulse/runs/broken-host-debug/20261216-031658-host-debug"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "../../src/tools/measure.cpp:7:27: error: ambiguating new declaration of \u2018std::optional<pulse::tools::StepResult> pulse::tools::measure_step(const pulse::sdk::Profile&)\u2019",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "compile-template-instantiation",
@@ -259,12 +286,15 @@
         {
           "preset": "host-debug",
           "ok": false,
-          "seconds": 1.2089357580000524,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/compile-template-instantiation/.buildpulse/runs/broken-host-debug/20261216-030541-host-debug"
+          "seconds": 1.1491820400001416,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/compile-template-instantiation/.buildpulse/runs/broken-host-debug/20261216-031659-host-debug"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "../../include/pulse/core/status.hpp:49:25: error: invalid initialization of reference of type \u2018short unsigned int&\u2019 from expression of type \u2018pulse::core::Status\u2019",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "compile-typo-member",
@@ -285,12 +315,15 @@
         {
           "preset": "host-debug",
           "ok": false,
-          "seconds": 0.7012197640000295,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/compile-typo-member/.buildpulse/runs/broken-host-debug/20261216-030542-host-debug"
+          "seconds": 0.7173545020000347,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/compile-typo-member/.buildpulse/runs/broken-host-debug/20261216-031701-host-debug"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "../../src/sdk/sensor.cpp:40:13: error: \u2018rx\u2019 was not declared in this scope; did you mean \u2018rx_\u2019?",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "cross-float-abi",
@@ -311,12 +344,15 @@
         {
           "preset": "linux-arm7",
           "ok": false,
-          "seconds": 0.3425734979999788,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/cross-float-abi/.buildpulse/runs/broken-linux-arm7/20261216-030543-linux-arm7"
+          "seconds": 0.33538916199995583,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/cross-float-abi/.buildpulse/runs/broken-linux-arm7/20261216-031702-linux-arm7"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "/usr/lib/gcc-cross/arm-linux-gnueabihf/13/../../../../arm-linux-gnueabihf/bin/ld: error: cmTC_5fb25 uses VFP register arguments, CMakeFiles/cmTC_5fb25.dir/testCXXCompiler.cxx.o does not",
+      "fix": "",
+      "preset": "linux-arm7"
     },
     {
       "case": "cross-lp64-assumption",
@@ -337,18 +373,21 @@
         {
           "preset": "host-debug",
           "ok": true,
-          "seconds": 0.7076921110000285,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/cross-lp64-assumption/.buildpulse/runs/broken-host-debug/20261216-030544-host-debug"
+          "seconds": 0.6449160170000141,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/cross-lp64-assumption/.buildpulse/runs/broken-host-debug/20261216-031702-host-debug"
         },
         {
           "preset": "linux-arm7",
           "ok": false,
-          "seconds": 0.934427238000012,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/cross-lp64-assumption/.buildpulse/runs/broken-linux-arm7/20261216-030545-linux-arm7"
+          "seconds": 0.7808840469999723,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/cross-lp64-assumption/.buildpulse/runs/broken-linux-arm7/20261216-031703-linux-arm7"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "../../src/core/buffer.cpp:24:41: error: static assertion failed: put_f64 needs a 64-bit word",
+      "fix": "",
+      "preset": "linux-arm7"
     },
     {
       "case": "cross-printf-size-t",
@@ -369,18 +408,21 @@
         {
           "preset": "host-debug",
           "ok": true,
-          "seconds": 0.7136434940000527,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/cross-printf-size-t/.buildpulse/runs/broken-host-debug/20261216-030546-host-debug"
+          "seconds": 0.6400825700000041,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/cross-printf-size-t/.buildpulse/runs/broken-host-debug/20261216-031704-host-debug"
         },
         {
           "preset": "linux-arm7",
           "ok": false,
-          "seconds": 1.1612699199999952,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/cross-printf-size-t/.buildpulse/runs/broken-linux-arm7/20261216-030546-linux-arm7"
+          "seconds": 1.0834185329999855,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/cross-printf-size-t/.buildpulse/runs/broken-linux-arm7/20261216-031704-linux-arm7"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "../../src/app/main.cpp:53:34: error: format \u2018%lu\u2019 expects argument of type \u2018long unsigned int\u2019, but argument 3 has type \u2018unsigned int\u2019 [-Werror=format=]",
+      "fix": "",
+      "preset": "linux-arm7"
     },
     {
       "case": "cross-x86-intrinsic",
@@ -401,18 +443,21 @@
         {
           "preset": "host-debug",
           "ok": true,
-          "seconds": 0.620396798999991,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/cross-x86-intrinsic/.buildpulse/runs/broken-host-debug/20261216-030548-host-debug"
+          "seconds": 0.629522014000031,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/cross-x86-intrinsic/.buildpulse/runs/broken-host-debug/20261216-031706-host-debug"
         },
         {
           "preset": "linux-arm64-local",
           "ok": false,
-          "seconds": 0.6084904299999607,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/cross-x86-intrinsic/.buildpulse/runs/broken-linux-arm64-local/20261216-030549-linux-arm64-local"
+          "seconds": 0.6056527040000219,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/cross-x86-intrinsic/.buildpulse/runs/broken-linux-arm64-local/20261216-031706-linux-arm64-local"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "/tmp/buildpulse-eval-8jin250f/cross-x86-intrinsic/native/src/core/checksum.cpp:6:10: fatal error: xmmintrin.h: No such file or directory",
+      "fix": "",
+      "preset": "linux-arm64-local"
     },
     {
       "case": "infra-conan-network",
@@ -431,7 +476,10 @@
       "turns": 0,
       "broken_builds": [],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "ERROR: Package 'gtest/1.15.0' not resolved: Error while retrieving package: HTTPSConnectionPool(host='center2.conan.io', port=443): Max retries exceeded with url: /v2/conans/gtest/1.15.0/_/_/revisions/latest (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f3c2a1b9e50>: Failed to establish a new connection: [Errno 101] Network is unreachable'))",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "infra-disk-full",
@@ -450,7 +498,10 @@
       "turns": 0,
       "broken_builds": [],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "/workspace/native/src/sdk/sensor.cpp:203:1: fatal error: error writing to /tmp/ccQ2xv1b.s: No space left on device",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "infra-oom-killed",
@@ -469,7 +520,10 @@
       "turns": 0,
       "broken_builds": [],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "aarch64-linux-gnu-g++: fatal error: Killed signal terminated program cc1plus",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "infra-rig-unavailable",
@@ -488,7 +542,10 @@
       "turns": 0,
       "broken_builds": [],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "link-missing-library",
@@ -509,12 +566,15 @@
         {
           "preset": "host-debug",
           "ok": false,
-          "seconds": 0.5499041350000198,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/link-missing-library/.buildpulse/runs/broken-host-debug/20261216-030550-host-debug"
+          "seconds": 0.5425050930000452,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/link-missing-library/.buildpulse/runs/broken-host-debug/20261216-031708-host-debug"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "/tmp/buildpulse-eval-lu84s05_/link-vtable/native/build/host-debug/../../src/app/main.cpp:28:(.text+0x1b6): undefined reference to `pulse::sdk::Sensor::Sensor(std::unique_ptr<pulse::sdk::Transport, std::default_delete<pulse::sdk::Transport> >)'",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "link-missing-source",
@@ -535,12 +595,15 @@
         {
           "preset": "host-debug",
           "ok": false,
-          "seconds": 0.6082272670000748,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/link-missing-source/.buildpulse/runs/broken-host-debug/20261216-030551-host-debug"
+          "seconds": 0.5274811189999582,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/link-missing-source/.buildpulse/runs/broken-host-debug/20261216-031709-host-debug"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "/tmp/buildpulse-eval-lu84s05_/link-vtable/native/build/host-debug/../../tests/core/test_buffer.cpp:58:(.text+0x1a2f): undefined reference to `pulse::core::set_log_sink(std::function<void (pulse::core::LogLevel, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)>)'",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "link-multiple-definition",
@@ -561,12 +624,15 @@
         {
           "preset": "host-debug",
           "ok": false,
-          "seconds": 0.6950418760000048,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/link-multiple-definition/.buildpulse/runs/broken-host-debug/20261216-030552-host-debug"
+          "seconds": 0.5510566049999852,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/link-multiple-definition/.buildpulse/runs/broken-host-debug/20261216-031710-host-debug"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "/tmp/buildpulse-eval-f81q2_ks/link-multiple-definition/native/build/host-debug/../../include/pulse/sdk/profile.hpp:38: multiple definition of `pulse::sdk::counts_to_mm(short, double)'; CMakeFiles/pulse_sdk_tests.dir/tests/sdk/test_profile.cpp.o:/tmp/buildpulse-eval-f81q2_ks/link-multiple-definition/native/build/host-debug/../../include/pulse/sdk/profile.hpp:38: first defined here",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "link-signature-drift",
@@ -587,12 +653,15 @@
         {
           "preset": "host-debug",
           "ok": false,
-          "seconds": 0.6531256990000429,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/link-signature-drift/.buildpulse/runs/broken-host-debug/20261216-030553-host-debug"
+          "seconds": 0.5329186870001195,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/link-signature-drift/.buildpulse/runs/broken-host-debug/20261216-031711-host-debug"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "/tmp/buildpulse-eval-lu84s05_/link-vtable/native/build/host-debug/../../tests/tools/test_measure.cpp:26:(.text+0xca7): undefined reference to `pulse::tools::flatness_mm(pulse::sdk::Profile const&)'",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "link-vtable",
@@ -613,12 +682,15 @@
         {
           "preset": "host-debug",
           "ok": false,
-          "seconds": 0.6273001689999091,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/link-vtable/.buildpulse/runs/broken-host-debug/20261216-030554-host-debug"
+          "seconds": 0.5369537910000872,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/link-vtable/.buildpulse/runs/broken-host-debug/20261216-031711-host-debug"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "/tmp/buildpulse-eval-lu84s05_/link-vtable/native/build/host-debug/../../src/sdk/sensor.cpp:120:(.text+0x1679): undefined reference to `vtable for pulse::sdk::SimulatedSensorTransport'",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "test-byte-order",
@@ -639,12 +711,15 @@
         {
           "preset": "host-debug",
           "ok": false,
-          "seconds": 0.709454830000027,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/test-byte-order/.buildpulse/runs/broken-host-debug/20261216-030555-host-debug"
+          "seconds": 0.650042663000022,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/test-byte-order/.buildpulse/runs/broken-host-debug/20261216-031712-host-debug"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "test-crc-init",
@@ -665,12 +740,15 @@
         {
           "preset": "host-debug",
           "ok": false,
-          "seconds": 0.6766030329999921,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/test-crc-init/.buildpulse/runs/broken-host-debug/20261216-030556-host-debug"
+          "seconds": 0.6183459609999318,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/test-crc-init/.buildpulse/runs/broken-host-debug/20261216-031713-host-debug"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "test-invalid-sentinel",
@@ -691,12 +769,15 @@
         {
           "preset": "host-debug",
           "ok": false,
-          "seconds": 0.8347891700000218,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/test-invalid-sentinel/.buildpulse/runs/broken-host-debug/20261216-030557-host-debug"
+          "seconds": 0.6104123910001817,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/test-invalid-sentinel/.buildpulse/runs/broken-host-debug/20261216-031714-host-debug"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "test-off-by-one",
@@ -717,12 +798,15 @@
         {
           "preset": "host-debug",
           "ok": false,
-          "seconds": 0.6776132510000252,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/test-off-by-one/.buildpulse/runs/broken-host-debug/20261216-030558-host-debug"
+          "seconds": 0.5815625119998913,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/test-off-by-one/.buildpulse/runs/broken-host-debug/20261216-031715-host-debug"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "warning-implicit-fallthrough",
@@ -743,12 +827,15 @@
         {
           "preset": "host-debug",
           "ok": false,
-          "seconds": 0.8843326119999801,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/warning-implicit-fallthrough/.buildpulse/runs/broken-host-debug/20261216-030559-host-debug"
+          "seconds": 0.833860249000054,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/warning-implicit-fallthrough/.buildpulse/runs/broken-host-debug/20261216-031716-host-debug"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "../../src/sdk/sensor.cpp:149:18: error: this statement may fall through [-Werror=implicit-fallthrough=]",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "warning-missing-return",
@@ -769,12 +856,15 @@
         {
           "preset": "host-debug",
           "ok": false,
-          "seconds": 0.7238952200000313,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/warning-missing-return/.buildpulse/runs/broken-host-debug/20261216-030600-host-debug"
+          "seconds": 0.6656987680000839,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/warning-missing-return/.buildpulse/runs/broken-host-debug/20261216-031717-host-debug"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "../../src/sdk/profile.cpp:85:1: error: control reaches end of non-void function [-Werror=return-type]",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "warning-sign-compare",
@@ -795,12 +885,15 @@
         {
           "preset": "host-debug",
           "ok": false,
-          "seconds": 0.725617191000083,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/warning-sign-compare/.buildpulse/runs/broken-host-debug/20261216-030601-host-debug"
+          "seconds": 0.721644329000128,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/warning-sign-compare/.buildpulse/runs/broken-host-debug/20261216-031718-host-debug"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "../../src/sdk/profile.cpp:19:23: error: comparison of integer expressions of different signedness: \u2018int\u2019 and \u2018std::vector<short int>::size_type\u2019 {aka \u2018long unsigned int\u2019} [-Werror=sign-compare]",
+      "fix": "",
+      "preset": "host-debug"
     },
     {
       "case": "warning-unused-variable",
@@ -821,12 +914,15 @@
         {
           "preset": "host-debug",
           "ok": false,
-          "seconds": 0.739645859999996,
-          "run_dir": "/tmp/buildpulse-eval-hvqym8is/warning-unused-variable/.buildpulse/runs/broken-host-debug/20261216-030602-host-debug"
+          "seconds": 0.708139878999873,
+          "run_dir": "/tmp/buildpulse-eval-8jin250f/warning-unused-variable/.buildpulse/runs/broken-host-debug/20261216-031719-host-debug"
         }
       ],
       "verify_builds": [],
-      "error": null
+      "error": null,
+      "fatal_line": "../../src/tools/measure.cpp:14:18: error: unused variable \u2018threshold\u2019 [-Werror=unused-variable]",
+      "fix": "",
+      "preset": "host-debug"
     }
   ]
 }

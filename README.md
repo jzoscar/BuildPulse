@@ -310,6 +310,44 @@ The report also gives triage accuracy, median time to green, cost per fix, and p
 autonomy level the agent has earned: **L1** (open a fix PR for review) at ≥50% fix rate and
 **L2** (merge on green) at ≥90%, both with zero false fixes; infra failures stay at L0.
 
+### From score to autonomy (`autofix-policy.toml`, `buildpulse policy`)
+
+The level each category has earned is written down in `autofix-policy.toml`, and the
+`ci-autofix` workflow enforces it after the agent has run, in plain shell rather than in the
+prompt: an L0 category's PR goes back to draft, and only an L2 category's PR gets auto-merge
+(which still waits for every required check). The workflow reads the policy from the default
+branch, so a branch cannot raise its own level.
+
+```bash
+buildpulse policy show
+buildpulse policy level configure                 # triage categories map to benchmark ones
+buildpulse policy update --from eval/results/<run>/results.json --write   # earned levels
+buildpulse policy set link L1 --reason "auto-merged fix reverted in #42"  # demote by hand
+```
+
+Levels come only from a scored run of a real agent: `policy update` refuses the calibration
+agents. The committed file starts every code category at L1 (a person reviews every fix PR)
+until the first Claude run is scored.
+
+### Learning from fixes (`buildpulse learn`)
+
+The agent reads `failure-patterns.md` first (the ci-triage skill, `buildpulse explain`). Each
+verified fix adds a row, in the same PR as the fix, so the reviewer approves the code and the
+lesson together:
+
+```bash
+buildpulse learn --from eval/results/<run>/results.json --dry-run    # only `fixed` cases
+buildpulse learn --symptom "error: 'x' was not declared" --where "linux-arm7" \
+  --root-cause "..." --fix "... (seen in #12)"
+```
+
+A symptom that a known row already explains is skipped: the comparison uses the quoted names,
+headers and `-W` flags of the diagnostic, not the file or line, so the same mistake in another
+file counts as known. On the oracle run, 22 of 23 verified fixes are new lessons; the x86
+intrinsic case is recognised as the existing `xmmintrin.h` row. Whether the file helps is
+measured, not assumed: `eval/run-claude.sh` runs the benchmark with and without it
+(`--no-experience`).
+
 ## Explain a failure on the pull request (`buildpulse explain`)
 
 The lightest form of "fix, don't just file": when a build fails, a post-build step writes a short

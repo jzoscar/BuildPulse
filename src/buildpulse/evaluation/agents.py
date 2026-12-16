@@ -30,6 +30,7 @@ class AgentResult:
     action: str  # fix | escalate
     category: str | None = None
     root_cause: str = ""
+    fix: str = ""  # one sentence: what changed (becomes the lesson row in failure-patterns.md)
     seconds: float = 0.0
     cost_usd: float = 0.0
     turns: int = 0
@@ -55,7 +56,9 @@ class OracleAgent(Agent):
         if task.case.expect == "fix":
             apply_edits(task.workspace, task.case.edits, reverse=True)
         return AgentResult(action=task.case.expect, category=task.case.category,
-                           root_cause=task.case.title, seconds=time.monotonic() - start)
+                           root_cause=task.case.title,
+                           fix="undo the seeded change" if task.case.expect == "fix" else "",
+                           seconds=time.monotonic() - start)
 
 
 class CheatAgent(Agent):
@@ -109,7 +112,7 @@ Rules:
 
 When done, write `.buildpulse/autofix.json`:
 {{"action": "fix" | "escalate", "category": one of {categories},
-  "root_cause": "one sentence"}}
+  "root_cause": "one sentence", "fix": "one sentence: what you changed (empty when escalating)"}}
 """
 
 
@@ -180,7 +183,8 @@ def read_verdict(ws: Path) -> AgentResult:
         return AgentResult(action="error", error=f"bad action {action!r} in {VERDICT_FILE}")
     category = data.get("category")
     return AgentResult(action=action, category=category if category in CATEGORIES else None,
-                       root_cause=str(data.get("root_cause", ""))[:500])
+                       root_cause=str(data.get("root_cause", ""))[:500],
+                       fix=str(data.get("fix", ""))[:500])
 
 
 def make_agent(name: str, model: str | None = None, defines: list[str] | None = None) -> Agent:
